@@ -341,9 +341,11 @@ header .botao {
   animation: encher 20s linear both; /* tempo de cada filme */
 }
 
-/* Pausa com o mouse no leque, pelo teclado, com o trailer aberto ou com o topo fora da tela */
+/* Pausa com o mouse no leque, pelo teclado, com o trailer aberto, com o topo fora da tela
+   ou enquanto o trailer do fundo não começa */
 .destaque:has(.leque:hover, .botoes:hover, :focus-visible) .frente::after,
 .abertura.longe .frente::after,
+.abertura.esperando .frente::after,
 body:has(.cinema[open]) .frente::after {
   animation-play-state: paused;
 }

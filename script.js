@@ -69,6 +69,7 @@ const trailerNoFundo = naInternet && !menosMovimento.matches && !navigator.conne
 let atual = 0;
 let esperaTrailer;
 let avisoTrailer;
+let limiteEspera;
 
 function criarVideo(opcoes) {
   const quadro = document.createElement('iframe');
@@ -82,7 +83,9 @@ function criarVideo(opcoes) {
 function limparFundo() {
   clearTimeout(esperaTrailer);
   clearInterval(avisoTrailer);
+  clearTimeout(limiteEspera);
   fundo.classList.remove('tocando');
+  abertura.classList.remove('esperando');
   fundo.replaceChildren();
 }
 
@@ -91,6 +94,11 @@ function trocarFundo() {
   fundo.style.setProperty('--poster', `url("${fotos[atual].querySelector('img').src}")`);
   const { trailer } = fotos[atual].dataset;
   if (!trailer || !trailerNoFundo || cinema.open || abertura.classList.contains('longe')) return;
+
+  // O YouTube pode passar um anúncio antes. O tempo do filme só começa a contar com o trailer,
+  // ou depois de 25 segundos, se ele não vier
+  abertura.classList.add('esperando');
+  limiteEspera = setTimeout(() => abertura.classList.remove('esperando'), 25000);
 
   // Espera um pouco, para não carregar vários vídeos se a pessoa passar rápido pelas fotos
   esperaTrailer = setTimeout(() => {
@@ -113,7 +121,11 @@ window.addEventListener('message', (evento) => {
   if (!quadro || evento.source !== quadro.contentWindow || typeof evento.data !== 'string') return;
   clearInterval(avisoTrailer);
   if (JSON.parse(evento.data).info?.playerState !== 1) return;
-  setTimeout(() => { if (quadro.isConnected) fundo.classList.add('tocando'); }, 400);
+  setTimeout(() => {
+    if (!quadro.isConnected) return;
+    fundo.classList.add('tocando');
+    abertura.classList.remove('esperando');
+  }, 400);
 });
 
 // Traz um filme para a frente do leque e mostra os dados dele
