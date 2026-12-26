@@ -287,6 +287,7 @@ header .botao {
 
 .leque {
   --largura: clamp(170px, 25svh, 300px);
+  touch-action: pan-y; /* de lado, o dedo passa os filmes; para cima e para baixo, rola a página */
   position: relative;
   width: calc(var(--largura) * 2.5);
   height: calc(var(--largura) * 1.5 + 66px);
@@ -319,8 +320,20 @@ header .botao {
 .foto-leque:nth-child(4) { --p: -2; --d: 2; }
 .foto-leque:nth-child(5) { --p: -1; --d: 1; }
 
-.foto-leque:hover {
-  filter: none;
+/* Só com mouse: no celular, o navegador deixa o :hover preso depois do toque */
+@media (hover: hover) {
+  .foto-leque:hover {
+    filter: none;
+  }
+
+  .destaque:has(.leque:hover, .botoes:hover) .frente::after {
+    animation-play-state: paused !important;
+  }
+}
+
+/* As fotos acompanham o dedo sem atraso */
+.leque.arrastando .foto-leque {
+  transition: none;
 }
 
 .foto-leque span {
@@ -341,9 +354,10 @@ header .botao {
   animation: encher 20s linear both; /* tempo de cada filme */
 }
 
-/* Pausa com o mouse no leque, pelo teclado, com o trailer aberto, com o topo fora da tela
+/* Pausa enquanto o dedo arrasta, pelo teclado, com o trailer aberto, com o topo fora da tela
    ou enquanto o trailer do fundo não começa */
-.destaque:has(.leque:hover, .botoes:hover, :focus-visible) .frente::after,
+.leque.arrastando .frente::after,
+.destaque:has(:focus-visible) .frente::after,
 .abertura.longe .frente::after,
 .abertura.esperando .frente::after,
 body:has(.cinema[open]) .frente::after {

@@ -128,18 +128,22 @@ window.addEventListener('message', (evento) => {
   }, 400);
 });
 
-// Traz um filme para a frente do leque e mostra os dados dele
-function mostrarFilme(novo) {
+// Põe cada foto no seu lugar do leque; o desvio (de -1 a 1) é usado enquanto o dedo arrasta
+function posicionarFotos(desvio = 0) {
   const total = fotos.length;
   const metade = Math.floor(total / 2);
-  atual = novo % total;
-
   fotos.forEach((foto, i) => {
     const lugar = ((i - atual + total + metade) % total) - metade;
-    foto.style.setProperty('--p', lugar);
-    foto.style.setProperty('--d', Math.abs(lugar));
+    foto.style.setProperty('--p', lugar + desvio);
+    foto.style.setProperty('--d', Math.abs(lugar + desvio));
     foto.classList.toggle('frente', lugar === 0);
   });
+}
+
+// Traz um filme para a frente do leque e mostra os dados dele
+function mostrarFilme(novo) {
+  atual = (novo + fotos.length) % fotos.length;
+  posicionarFotos();
 
   const filme = fotos[atual].dataset;
   destaque.querySelector('.lugar').textContent = `${atual + 1}º lugar entre os filmes`;
@@ -164,6 +168,45 @@ function trocarFilme(novo) {
 }
 
 fotos.forEach((foto, i) => foto.addEventListener('click', () => { if (i !== atual) trocarFilme(i); }));
+
+// Deslizar com o dedo: para a esquerda vem o próximo filme, para a direita volta.
+// O movimento para cima e para baixo continua rolando a página (touch-action no CSS)
+const leque = destaque.querySelector('.leque');
+let toque = null;
+let deslizou = false;
+
+leque.addEventListener('pointerdown', (evento) => {
+  deslizou = false;
+  if (evento.pointerType === 'mouse' || !evento.isPrimary) return;
+  toque = { id: evento.pointerId, x: evento.clientX, distancia: 0 };
+});
+
+window.addEventListener('pointermove', (evento) => {
+  if (evento.pointerId !== toque?.id) return;
+  toque.distancia = evento.clientX - toque.x;
+  if (Math.abs(toque.distancia) > 8) deslizou = true;
+  if (!deslizou) return;
+  leque.classList.add('arrastando');
+  const passo = fotos[0].offsetWidth * 0.8; // quanto o dedo anda para trocar uma foto inteira
+  posicionarFotos(Math.max(-1, Math.min(1, toque.distancia / passo)));
+});
+
+function soltar(evento) {
+  if (evento.pointerId !== toque?.id) return;
+  const { distancia } = toque;
+  toque = null;
+  leque.classList.remove('arrastando');
+  if (evento.type === 'pointerup' && Math.abs(distancia) > 40) trocarFilme(atual + (distancia < 0 ? 1 : -1));
+  else posicionarFotos(); // movimento curto ou a página rolou: volta ao lugar
+}
+window.addEventListener('pointerup', soltar);
+window.addEventListener('pointercancel', soltar);
+
+// Soltar o dedo depois de deslizar não conta como clique na foto
+leque.addEventListener('click', (evento) => {
+  if (deslizou) evento.stopPropagation();
+  deslizou = false;
+}, true);
 
 // A barrinha da foto da frente (no CSS) marca o tempo de cada filme
 destaque.addEventListener('animationend', (evento) => {
