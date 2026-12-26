@@ -68,6 +68,7 @@ const naInternet = location.protocol.startsWith('http');
 const trailerNoFundo = naInternet && !menosMovimento.matches && !navigator.connection?.saveData;
 let atual = 0;
 let esperaTrailer;
+let avisoTrailer;
 
 function criarVideo(opcoes) {
   const quadro = document.createElement('iframe');
@@ -80,6 +81,7 @@ function criarVideo(opcoes) {
 
 function limparFundo() {
   clearTimeout(esperaTrailer);
+  clearInterval(avisoTrailer);
   fundo.classList.remove('tocando');
   fundo.replaceChildren();
 }
@@ -98,9 +100,10 @@ function trocarFundo() {
       loop: 1, playlist: trailer, enablejsapi: 1, origin: location.origin,
     });
     quadro.tabIndex = -1;
-    // Pede ao YouTube para avisar o que acontece com o vídeo
-    quadro.addEventListener('load', () => quadro.contentWindow.postMessage('{"event":"listening","id":1}', '*'));
     fundo.append(quadro);
+    // Pede ao YouTube para avisar o que acontece com o vídeo. Repete até ele responder,
+    // porque o pedido se perde se o player ainda não estiver pronto
+    avisoTrailer = setInterval(() => quadro.contentWindow.postMessage('{"event":"listening","id":1}', '*'), 250);
   }, 700);
 }
 
@@ -108,6 +111,7 @@ function trocarFundo() {
 window.addEventListener('message', (evento) => {
   const quadro = fundo.querySelector('iframe');
   if (!quadro || evento.source !== quadro.contentWindow || typeof evento.data !== 'string') return;
+  clearInterval(avisoTrailer);
   if (JSON.parse(evento.data).info?.playerState !== 1) return;
   setTimeout(() => { if (quadro.isConnected) fundo.classList.add('tocando'); }, 400);
 });
