@@ -1,0 +1,358 @@
+/* ===== Configurações gerais ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* margem dos lados: centraliza o conteúdo em 960px nas telas grandes */
+  --lateral: max(40px, calc((100% - 960px) / 2));
+  background-color: #14161c;
+  color: #f2f2f2;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== Cabeçalho ===== */
+header {
+  display: flex; /* coloca o nome e o menu lado a lado */
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px var(--lateral);
+  background-color: #1d2028;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffc145;
+}
+
+nav a {
+  margin-left: 20px;
+}
+
+nav a:hover {
+  color: #ffc145;
+}
+
+/* ===== Pôsteres ===== */
+.poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3; /* proporção de um pôster de cinema */
+  object-fit: cover; /* preenche o espaço sem deformar a imagem */
+  border-radius: 8px;
+}
+
+/* ===== Destaque ===== */
+.destaque {
+  position: relative; /* o banner se posiciona em relação a este bloco */
+  display: flex; /* texto de um lado, pôster do outro */
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  padding: 40px var(--lateral);
+  background-color: #24365c; /* aparece se o filme não tiver banner */
+}
+
+/* Imagem de fundo do destaque */
+.banner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 5%; /* mostra mais a parte de cima, onde estão os rostos */
+}
+
+/* Com banner, o destaque fica mais alto para a imagem aparecer melhor */
+.destaque:has(.banner) {
+  min-height: 560px;
+}
+
+/* Camada escura sobre o banner, mais forte do lado do texto */
+.banner + div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, #14161c8c 20%, #14161c66 50%, #14161c00 75%);
+}
+
+/* Sombra nas letras, para ler bem sobre a imagem */
+.banner + div {
+  text-shadow: 0 1px 3px #000000e6, 0 0 14px #000000b3;
+}
+
+.banner + div .botao {
+  text-shadow: none;
+}
+
+/* Texto e pôster ficam na frente do banner */
+.destaque > div,
+.destaque .poster {
+  z-index: 1;
+}
+
+.destaque h1 {
+  margin-bottom: 10px;
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+.destaque p {
+  margin-bottom: 8px;
+}
+
+.destaque .poster {
+  width: 200px;
+}
+
+.botao {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background-color: #ffc145;
+  color: #14161c;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.botao:hover {
+  background-color: #ffd47d;
+}
+
+/* ===== Filmes e séries ===== */
+.catalogo {
+  padding: 8px var(--lateral);
+}
+
+.titulo {
+  display: flex; /* título de um lado, número da página do outro */
+  justify-content: space-between;
+  align-items: center;
+}
+
+.titulo h2 {
+  line-height: 1.2;
+}
+
+.contador {
+  color: #b4b8c2;
+  font-size: 14px;
+}
+
+/* Lista em uma linha só, que desliza para o lado */
+.carrossel {
+  position: relative; /* as setas se posicionam em relação a este bloco */
+}
+
+.cartoes {
+  --por-pagina: 5; /* quantos cartões aparecem de cada vez */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--por-pagina) - 1) * 20px) / var(--por-pagina));
+  gap: 20px;
+  /* espaço para o cartão crescer sem ser cortado; a margem negativa mantém o alinhamento */
+  padding: 20px 12px 12px;
+  margin: 0 -12px;
+  scroll-padding: 0 12px;
+  overflow-x: auto;
+  scroll-behavior: smooth; /* animação ao trocar de página */
+  scroll-snap-type: x mandatory; /* para sempre no começo de um cartão */
+  scrollbar-width: none;
+}
+
+.cartao {
+  scroll-snap-align: start;
+  transition: transform 0.25s ease;
+}
+
+/* Com o mouse em cima (ou pelo teclado), o cartão sobe e dá um leve zoom */
+@media (hover: hover) {
+  .cartao:hover {
+    transform: translateY(-4px) scale(1.06);
+  }
+
+  /* O script.js muda --girar-x e --girar-y conforme a posição do mouse */
+  .cartao:hover .poster {
+    transform: perspective(800px) rotateX(var(--girar-x, 0deg)) rotateY(var(--girar-y, 0deg));
+  }
+}
+
+.cartao:focus-visible {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.cartao .poster {
+  transition: box-shadow 0.25s ease, transform 0.15s ease-out;
+}
+
+.cartao:hover .poster {
+  box-shadow: 0 6px 12px #000000b3;
+}
+
+.cartao:focus-visible {
+  outline: 3px solid #ffc145;
+  outline-offset: -3px;
+}
+
+.seta {
+  position: absolute;
+  top: calc(50% - 70px); /* mais ou menos no meio dos pôsteres */
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: #ffc145;
+  color: #14161c;
+  font-size: 20px;
+  cursor: pointer;
+  transition: scale 0.2s, opacity 0.2s;
+}
+
+.anterior {
+  left: -24px;
+}
+
+.proxima {
+  right: -24px;
+}
+
+.seta:hover {
+  background-color: #ffd47d;
+  scale: 1.15;
+  animation: empurrar 0.7s ease-in-out infinite alternate;
+}
+
+.seta:active {
+  scale: 0.9; /* afunda ao clicar */
+}
+
+/* A seta balança para o lado que ela aponta */
+.anterior {
+  --lado: -5px;
+}
+
+.proxima {
+  --lado: 5px;
+}
+
+@keyframes empurrar {
+  to {
+    translate: var(--lado);
+  }
+}
+
+.seta:focus-visible {
+  outline: 3px solid #f2f2f2;
+}
+
+/* Some quando não há mais páginas naquele lado, mas ainda segura o clique:
+   assim, clicar rápido demais não abre o filme que está embaixo */
+.seta:disabled {
+  opacity: 0;
+  cursor: default;
+}
+
+.cartao .poster {
+  margin-bottom: 10px;
+}
+
+.cartao h3 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.cartao:hover h3 {
+  color: #ffc145;
+}
+
+.cartao p {
+  color: #b4b8c2;
+  font-size: 13px;
+}
+
+.cartao .nota {
+  color: #ffc145;
+  font-weight: bold;
+}
+
+/* ===== Rodapé ===== */
+footer {
+  padding: 25px 40px;
+  background-color: #1d2028;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 900px) {
+  .cartoes {
+    --por-pagina: 4;
+  }
+}
+
+/* ===== Celular ===== */
+@media (max-width: 500px) {
+  body {
+    --lateral: 20px;
+  }
+
+  .destaque {
+    flex-direction: column-reverse; /* pôster em cima, texto embaixo */
+    align-items: flex-start;
+  }
+
+  .destaque h1 {
+    font-size: 34px;
+  }
+
+  /* No celular o texto fica embaixo, então o escuro vem de baixo */
+  .banner + div::before {
+    background: linear-gradient(to top, #14161cf2 30%, #14161c00 70%);
+  }
+
+  .cartoes {
+    --por-pagina: 2;
+  }
+
+  .anterior {
+    left: -12px;
+  }
+
+  .proxima {
+    right: -12px;
+  }
+}
+
+/* ===== Para quem prefere menos animações ===== */
+@media (prefers-reduced-motion: reduce) {
+  .cartoes {
+    scroll-behavior: auto;
+  }
+
+  .seta,
+  .cartao,
+  .cartao .poster {
+    transition: none;
+  }
+
+  .seta:hover {
+    animation: none;
+  }
+
+  .cartao:hover,
+  .cartao:hover .poster,
+  .cartao:focus-visible {
+    transform: none;
+  }
+}

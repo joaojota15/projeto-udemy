@@ -1,0 +1,2 @@
+# O script de bash precisa de quebras de linha LF para rodar
+*.sh text eol=lf

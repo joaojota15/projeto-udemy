@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePipoca - Ranking</title>
+  <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; object-fit: cover; }
+header { display: flex; justify-content: space-between; align-items: center; }
+nav a { margin-left: 24px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+body { background: #fff; color: #17211c; font-family: "Trebuchet MS", Verdana, sans-serif; line-height: 1.4; }
+header { padding: 22px 48px; background: #0f5c43; color: #fff; }
+.logo { font-size: 26px; font-weight: bold; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 1240px; margin: 0 auto; padding: 48px; }
+h1 { grid-column: 1 / -1; font-size: 42px; line-height: 1.15; max-width: 720px; }
+h2 { font-size: 26px; padding-bottom: 12px; border-bottom: 3px solid #0f5c43; }
+ol { list-style: none; }
+.item { display: grid; grid-template-columns: 44px 76px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid #d5ddd8; }
+.item:hover { background: #edf5f1; }
+.posicao { font-size: 32px; font-weight: bold; text-align: center; color: #0f5c43; }
+.item img { aspect-ratio: 2 / 3; border-radius: 4px; }
+h3 { font-size: 18px; line-height: 1.25; margin-bottom: 4px; }
+.item p { font-size: 14px; color: #52605a; }
+.nota { font-weight: bold; white-space: nowrap; }
+footer { padding: 28px; text-align: center; font-size: 14px; color: #52605a; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; gap: 40px; padding: 28px 20px; } header { padding: 18px 20px; } h1 { font-size: 32px; } }
+@media (max-width: 500px) { .item { grid-template-columns: 32px 60px 1fr; gap: 12px; } .posicao, .item img { grid-row: span 2; } .item { row-gap: 4px; } .nota { grid-column: 3; } .posicao { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">CinePipoca</a>
+    <nav><a href="#filmes">Filmes</a><a href="#series">Séries</a></nav>
+  </header>
+  <main>
+    <h1>Os 10 filmes e as 10 séries mais populares do momento</h1>
+    <section id="filmes">
+      <h2>Filmes</h2>
+      <ol>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt21357150/"><span class="posicao">1</span><img src="../imagens/filmes/01_vingadores_doutor_destino.jpg" alt="Pôster de Vingadores: Doutor Destino"><div><h3>Vingadores: Doutor Destino</h3><p>2026 · 2h 30m · 14</p><p>235 mil votos</p></div><span class="nota">★ 6,6</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt31378509/"><span class="posicao">2</span><img src="../imagens/filmes/02_duna_parte_tres.jpg" alt="Pôster de Duna: Parte Três"><div><h3>Duna: Parte Três</h3><p>2026 · 2h 30m · 14</p><p>105 mil votos</p></div><span class="nota">★ 7,8</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt18270542/"><span class="posicao">3</span><img src="../imagens/filmes/03_ray_gunn.jpg" alt="Pôster de Ray Gunn"><div><h3>Ray Gunn</h3><p>2026 · 1h 59m · 14</p><p>23 mil votos</p></div><span class="nota">★ 7,4</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt1160419/"><span class="posicao">4</span><img src="../imagens/filmes/04_duna.jpg" alt="Pôster de Duna"><div><h3>Duna</h3><p>2021 · 2h 35m · 14</p><p>1,1 mi votos</p></div><span class="nota">★ 8,0</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt38973703/"><span class="posicao">5</span><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt="Pôster de Em Nome de Outro"><div><h3>Em Nome de Outro</h3><p>2026 · 2h 6m · TV-MA</p><p>24 mil votos</p></div><span class="nota">★ 7,5</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt21361444/"><span class="posicao">6</span><img src="../imagens/filmes/06_vingadores_guerras_secretas.jpg" alt="Pôster de Vingadores: Guerras Secretas"><div><h3>Vingadores: Guerras Secretas</h3><p>Previsão para 17 de dez. de 2027</p><p>Ainda sem votos</p></div><span class="nota">Sem nota</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt15239678/"><span class="posicao">7</span><img src="../imagens/filmes/07_duna_parte_dois.jpg" alt="Pôster de Duna: Parte Dois"><div><h3>Duna: Parte Dois</h3><p>2024 · 2h 46m · 14</p><p>834 mil votos</p></div><span class="nota">★ 8,4</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt37593192/"><span class="posicao">8</span><img src="../imagens/filmes/08_dia_ruim.jpg" alt="Pôster de Dia Ruim"><div><h3>Dia Ruim</h3><p>2026 · 1h 42m · PG-13</p><p>17 mil votos</p></div><span class="nota">★ 5,7</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt45368240/"><span class="posicao">9</span><img src="../imagens/filmes/09_tudo_pode_ser_visto.jpg" alt="Pôster de Tudo Pode Ser Visto"><div><h3>Tudo Pode Ser Visto</h3><p>2026 · 2h 54m · 14</p><p>102 mil votos</p></div><span class="nota">★ 8,6</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt16995302/"><span class="posicao">10</span><img src="../imagens/filmes/10_missao_resgate_de_natal.jpg" alt="Pôster de Missão Resgate de Natal"><div><h3>Missão Resgate de Natal</h3><p>2026 · 1h 53m · PG</p><p>31 mil votos</p></div><span class="nota">★ 5,6</span></a></li>
+      </ol>
+    </section>
+    <section id="series">
+      <h2>Séries</h2>
+      <ol>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt33043892/"><span class="posicao">1</span><img src="../imagens/series/01_dexter_ressurreicao.jpg" alt="Pôster de Dexter: Ressurreição"><div><h3>Dexter: Ressurreição</h3><p>2025– · Série de TV · 18</p><p>176 mil votos</p></div><span class="nota">★ 9,0</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt31614143/"><span class="posicao">2</span><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt="Pôster de O Assassinato de JonBenét Ramsey"><div><h3>O Assassinato de JonBenét Ramsey</h3><p>2026 · Minissérie de televisão · TV-MA</p><p>7,4 mil votos</p></div><span class="nota">★ 6,9</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt7441658/"><span class="posicao">3</span><img src="../imagens/series/03_black_clover.jpg" alt="Pôster de Black Clover"><div><h3>Black Clover</h3><p>2017–2026 · Série de TV · 12</p><p>78 mil votos</p></div><span class="nota">★ 8,3</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt37196475/"><span class="posicao">4</span><img src="../imagens/series/04_frisco_king.jpg" alt="Pôster de Frisco King"><div><h3>Frisco King</h3><p>2026– · Série de TV · TV-MA</p><p>1,5 mil votos</p></div><span class="nota">★ 7,1</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt26598805/"><span class="posicao">5</span><img src="../imagens/series/05_noturno.jpg" alt="Pôster de Noturno"><div><h3>Noturno</h3><p>2026– · Série de TV</p><p>14 mil votos</p></div><span class="nota">★ 7,2</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt11691774/"><span class="posicao">6</span><img src="../imagens/series/06_only_murders_in_the_building.jpg" alt="Pôster de Only Murders in the Building"><div><h3>Only Murders in the Building</h3><p>2021– · Série de TV · 12</p><p>211 mil votos</p></div><span class="nota">★ 8,0</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt9813792/"><span class="posicao">7</span><img src="../imagens/series/07_origem.jpg" alt="Pôster de Origem"><div><h3>Origem</h3><p>2022– · Série de TV · 16</p><p>224 mil votos</p></div><span class="nota">★ 7,7</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt36475261/"><span class="posicao">8</span><img src="../imagens/series/08_orgulho_e_preconceito.jpg" alt="Pôster de Orgulho e Preconceito"><div><h3>Orgulho e Preconceito</h3><p>2026 · Minissérie de televisão · TV-PG</p><p>17 mil votos</p></div><span class="nota">★ 6,6</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt16358384/"><span class="posicao">9</span><img src="../imagens/series/09_tulsa_king.jpg" alt="Pôster de Tulsa King"><div><h3>Tulsa King</h3><p>2022– · Série de TV · 16</p><p>128 mil votos</p></div><span class="nota">★ 7,9</span></a></li>
+        <li><a class="item" href="https://www.imdb.com/pt/title/tt13918446/"><span class="posicao">10</span><img src="../imagens/series/10_harry_potter.jpg" alt="Pôster de Harry Potter"><div><h3>Harry Potter</h3><p>2026– · Série de TV</p><p>Ainda sem votos</p></div><span class="nota">Sem nota</span></a></li>
+      </ol>
+    </section>
+  </main>
+  <footer>Dados e pôsteres: IMDb, 25/12/2026</footer>
+</body>
+</html>

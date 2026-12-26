@@ -1,0 +1,142 @@
+/* ===== Configurações gerais ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #14161c;
+  color: #f2f2f2;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== Cabeçalho ===== */
+header {
+  display: flex; /* coloca o nome e o menu lado a lado */
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #1d2028;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffc145;
+}
+
+nav a {
+  margin-left: 20px;
+}
+
+nav a:hover {
+  color: #ffc145;
+}
+
+/* ===== Destaque ===== */
+.destaque {
+  padding: 80px 40px;
+  background-color: #24365c;
+}
+
+.destaque h1 {
+  font-size: 44px;
+  line-height: 1.2;
+}
+
+.destaque p {
+  max-width: 500px;
+  margin: 15px 0 25px;
+}
+
+.botao {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #ffc145;
+  color: #14161c;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.botao:hover {
+  background-color: #ffd47d;
+}
+
+/* ===== Filmes e séries ===== */
+.catalogo {
+  padding: 40px;
+}
+
+.catalogo h2 {
+  margin-bottom: 20px;
+}
+
+.cartoes {
+  display: grid; /* organiza os cartões em 6 colunas iguais */
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.poster {
+  display: flex; /* centraliza a letra dentro do pôster */
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 2 / 3; /* proporção de um pôster de cinema */
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 60px;
+  font-weight: bold;
+}
+
+.cartao p {
+  color: #b4b8c2;
+  font-size: 14px;
+}
+
+/* Cores dos pôsteres */
+.azul { background-color: #2f5d9b; }
+.verde { background-color: #2c7352; }
+.vermelho { background-color: #a13d3d; }
+.roxo { background-color: #69478f; }
+.laranja { background-color: #a85a24; }
+.cinza { background-color: #4d5566; }
+
+/* ===== Rodapé ===== */
+footer {
+  padding: 25px 40px;
+  background-color: #1d2028;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 900px) {
+  .cartoes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Celular ===== */
+@media (max-width: 500px) {
+  header,
+  .destaque,
+  .catalogo {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .destaque h1 {
+    font-size: 32px;
+  }
+
+  .cartoes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

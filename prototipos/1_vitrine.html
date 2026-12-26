@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePipoca - Vitrine</title>
+  <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; object-fit: cover; }
+header { display: flex; justify-content: space-between; align-items: center; }
+nav a { margin-left: 24px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+body { background: #14161c; color: #f2f2f2; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+header { padding: 20px 40px; background: #1d2028; }
+.logo { font-size: 24px; font-weight: bold; color: #ffc145; }
+.destaque { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 50px 40px; background: #24365c; }
+.destaque h1 { font-size: 48px; line-height: 1.1; margin-bottom: 14px; }
+.destaque p { margin-bottom: 8px; }
+.destaque img { width: 250px; aspect-ratio: 2 / 3; border-radius: 8px; }
+.botao { display: inline-block; margin-top: 16px; padding: 12px 24px; background: #ffc145; color: #14161c; font-weight: bold; border-radius: 6px; }
+.catalogo { padding: 40px; }
+.catalogo h2 { margin-bottom: 20px; }
+.cartoes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 20px; }
+.cartao img { aspect-ratio: 2 / 3; border-radius: 8px; margin-bottom: 10px; }
+.cartao:hover h3 { color: #ffc145; }
+.cartao h3 { font-size: 17px; line-height: 1.3; }
+.cartao p { color: #b4b8c2; font-size: 14px; }
+.cartao .nota { color: #ffc145; font-weight: bold; }
+footer { padding: 25px; text-align: center; background: #1d2028; font-size: 14px; }
+@media (max-width: 900px) { .cartoes { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 500px) { header, .destaque, .catalogo { padding-left: 20px; padding-right: 20px; } .destaque { flex-direction: column-reverse; align-items: flex-start; } .destaque h1 { font-size: 34px; } .cartoes { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">CinePipoca</a>
+    <nav><a href="#filmes">Filmes</a><a href="#series">Séries</a></nav>
+  </header>
+  <main>
+    <section class="destaque">
+      <div><h1>Vingadores: Doutor Destino</h1><p>2026 · 2h 30m · 14</p><p>★ 6,6 · 235 mil votos</p><a class="botao" href="https://www.imdb.com/pt/title/tt21357150/">Ver no IMDb</a></div>
+      <img src="../imagens/filmes/01_vingadores_doutor_destino.jpg" alt="Pôster de Vingadores: Doutor Destino">
+    </section>
+    <section class="catalogo" id="filmes">
+      <h2>Filmes mais populares</h2>
+      <div class="cartoes">
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt21357150/"><img src="../imagens/filmes/01_vingadores_doutor_destino.jpg" alt="Pôster de Vingadores: Doutor Destino"><h3>Vingadores: Doutor Destino</h3><p>2026 · 2h 30m · 14</p><p class="nota">★ 6,6</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt31378509/"><img src="../imagens/filmes/02_duna_parte_tres.jpg" alt="Pôster de Duna: Parte Três"><h3>Duna: Parte Três</h3><p>2026 · 2h 30m · 14</p><p class="nota">★ 7,8</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt18270542/"><img src="../imagens/filmes/03_ray_gunn.jpg" alt="Pôster de Ray Gunn"><h3>Ray Gunn</h3><p>2026 · 1h 59m · 14</p><p class="nota">★ 7,4</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt1160419/"><img src="../imagens/filmes/04_duna.jpg" alt="Pôster de Duna"><h3>Duna</h3><p>2021 · 2h 35m · 14</p><p class="nota">★ 8,0</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt38973703/"><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt="Pôster de Em Nome de Outro"><h3>Em Nome de Outro</h3><p>2026 · 2h 6m · TV-MA</p><p class="nota">★ 7,5</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt21361444/"><img src="../imagens/filmes/06_vingadores_guerras_secretas.jpg" alt="Pôster de Vingadores: Guerras Secretas"><h3>Vingadores: Guerras Secretas</h3><p>Previsão para 17 de dez. de 2027</p><p class="nota">Sem nota</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt15239678/"><img src="../imagens/filmes/07_duna_parte_dois.jpg" alt="Pôster de Duna: Parte Dois"><h3>Duna: Parte Dois</h3><p>2024 · 2h 46m · 14</p><p class="nota">★ 8,4</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt37593192/"><img src="../imagens/filmes/08_dia_ruim.jpg" alt="Pôster de Dia Ruim"><h3>Dia Ruim</h3><p>2026 · 1h 42m · PG-13</p><p class="nota">★ 5,7</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt45368240/"><img src="../imagens/filmes/09_tudo_pode_ser_visto.jpg" alt="Pôster de Tudo Pode Ser Visto"><h3>Tudo Pode Ser Visto</h3><p>2026 · 2h 54m · 14</p><p class="nota">★ 8,6</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt16995302/"><img src="../imagens/filmes/10_missao_resgate_de_natal.jpg" alt="Pôster de Missão Resgate de Natal"><h3>Missão Resgate de Natal</h3><p>2026 · 1h 53m · PG</p><p class="nota">★ 5,6</p></a>
+      </div>
+    </section>
+    <section class="catalogo" id="series">
+      <h2>Séries mais populares</h2>
+      <div class="cartoes">
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt33043892/"><img src="../imagens/series/01_dexter_ressurreicao.jpg" alt="Pôster de Dexter: Ressurreição"><h3>Dexter: Ressurreição</h3><p>2025– · Série de TV · 18</p><p class="nota">★ 9,0</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt31614143/"><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt="Pôster de O Assassinato de JonBenét Ramsey"><h3>O Assassinato de JonBenét Ramsey</h3><p>2026 · Minissérie de televisão · TV-MA</p><p class="nota">★ 6,9</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt7441658/"><img src="../imagens/series/03_black_clover.jpg" alt="Pôster de Black Clover"><h3>Black Clover</h3><p>2017–2026 · Série de TV · 12</p><p class="nota">★ 8,3</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt37196475/"><img src="../imagens/series/04_frisco_king.jpg" alt="Pôster de Frisco King"><h3>Frisco King</h3><p>2026– · Série de TV · TV-MA</p><p class="nota">★ 7,1</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt26598805/"><img src="../imagens/series/05_noturno.jpg" alt="Pôster de Noturno"><h3>Noturno</h3><p>2026– · Série de TV</p><p class="nota">★ 7,2</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt11691774/"><img src="../imagens/series/06_only_murders_in_the_building.jpg" alt="Pôster de Only Murders in the Building"><h3>Only Murders in the Building</h3><p>2021– · Série de TV · 12</p><p class="nota">★ 8,0</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt9813792/"><img src="../imagens/series/07_origem.jpg" alt="Pôster de Origem"><h3>Origem</h3><p>2022– · Série de TV · 16</p><p class="nota">★ 7,7</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt36475261/"><img src="../imagens/series/08_orgulho_e_preconceito.jpg" alt="Pôster de Orgulho e Preconceito"><h3>Orgulho e Preconceito</h3><p>2026 · Minissérie de televisão · TV-PG</p><p class="nota">★ 6,6</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt16358384/"><img src="../imagens/series/09_tulsa_king.jpg" alt="Pôster de Tulsa King"><h3>Tulsa King</h3><p>2022– · Série de TV · 16</p><p class="nota">★ 7,9</p></a>
+        <a class="cartao" href="https://www.imdb.com/pt/title/tt13918446/"><img src="../imagens/series/10_harry_potter.jpg" alt="Pôster de Harry Potter"><h3>Harry Potter</h3><p>2026– · Série de TV</p><p class="nota">Sem nota</p></a>
+      </div>
+    </section>
+  </main>
+  <footer>Dados e pôsteres: IMDb, 25/12/2026</footer>
+</body>
+</html>

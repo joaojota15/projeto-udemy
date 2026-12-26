@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePipoca - Mural</title>
+  <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; object-fit: cover; }
+header { display: flex; justify-content: space-between; align-items: center; }
+nav a { margin-left: 24px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+body { background: #4a1024; color: #fff; font-family: Georgia, "Times New Roman", serif; line-height: 1.35; }
+header { padding: 24px 32px; }
+.logo { font-size: 30px; font-weight: bold; }
+section { padding: 16px 32px 48px; }
+h2 { font-size: 56px; line-height: 1.1; margin-bottom: 20px; }
+.mural { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.quadro { position: relative; aspect-ratio: 2 / 3; overflow: hidden; }
+.quadro:first-child { grid-column: 1 / span 3; grid-row: 1 / span 3; }
+#series .quadro:first-child { grid-column: 4 / span 3; }
+.quadro:first-child { aspect-ratio: auto; }
+.quadro img { position: absolute; inset: 0; height: 100%; }
+.legenda { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px; background: #1b060dee; }
+.legenda h3 { font-size: 16px; line-height: 1.2; }
+.legenda p { font-size: 13px; color: #f0d9df; margin-top: 3px; }
+.quadro:first-child .legenda { padding: 20px; }
+.quadro:first-child h3 { font-size: 32px; }
+.quadro:first-child p { font-size: 17px; }
+footer { padding: 24px 32px 40px; font-size: 14px; }
+@media (max-width: 900px) { .mural { grid-template-columns: repeat(3, 1fr); } .quadro:first-child, #series .quadro:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 2 / 3; } }
+@media (max-width: 500px) { header, section { padding-left: 16px; padding-right: 16px; } h2 { font-size: 40px; } .mural { grid-template-columns: repeat(2, 1fr); } .quadro:last-child { grid-column: 1 / -1; aspect-ratio: 1; } .quadro:last-child img { object-position: top; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">CinePipoca</a>
+    <nav><a href="#filmes">Filmes</a><a href="#series">Séries</a></nav>
+  </header>
+  <main>
+    <section id="filmes">
+      <h2>Filmes</h2>
+      <div class="mural">
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt21357150/"><img src="../imagens/filmes/01_vingadores_doutor_destino.jpg" alt="Pôster de Vingadores: Doutor Destino"><div class="legenda"><h3>Vingadores: Doutor Destino</h3><p>2026</p><p>★ 6,6</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt31378509/"><img src="../imagens/filmes/02_duna_parte_tres.jpg" alt="Pôster de Duna: Parte Três"><div class="legenda"><h3>Duna: Parte Três</h3><p>2026</p><p>★ 7,8</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt18270542/"><img src="../imagens/filmes/03_ray_gunn.jpg" alt="Pôster de Ray Gunn"><div class="legenda"><h3>Ray Gunn</h3><p>2026</p><p>★ 7,4</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt1160419/"><img src="../imagens/filmes/04_duna.jpg" alt="Pôster de Duna"><div class="legenda"><h3>Duna</h3><p>2021</p><p>★ 8,0</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt38973703/"><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt="Pôster de Em Nome de Outro"><div class="legenda"><h3>Em Nome de Outro</h3><p>2026</p><p>★ 7,5</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt21361444/"><img src="../imagens/filmes/06_vingadores_guerras_secretas.jpg" alt="Pôster de Vingadores: Guerras Secretas"><div class="legenda"><h3>Vingadores: Guerras Secretas</h3><p>Previsão para 17 de dez. de 2027</p><p>Sem nota</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt15239678/"><img src="../imagens/filmes/07_duna_parte_dois.jpg" alt="Pôster de Duna: Parte Dois"><div class="legenda"><h3>Duna: Parte Dois</h3><p>2024</p><p>★ 8,4</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt37593192/"><img src="../imagens/filmes/08_dia_ruim.jpg" alt="Pôster de Dia Ruim"><div class="legenda"><h3>Dia Ruim</h3><p>2026</p><p>★ 5,7</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt45368240/"><img src="../imagens/filmes/09_tudo_pode_ser_visto.jpg" alt="Pôster de Tudo Pode Ser Visto"><div class="legenda"><h3>Tudo Pode Ser Visto</h3><p>2026</p><p>★ 8,6</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt16995302/"><img src="../imagens/filmes/10_missao_resgate_de_natal.jpg" alt="Pôster de Missão Resgate de Natal"><div class="legenda"><h3>Missão Resgate de Natal</h3><p>2026</p><p>★ 5,6</p></div></a>
+      </div>
+    </section>
+    <section id="series">
+      <h2>Séries</h2>
+      <div class="mural">
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt33043892/"><img src="../imagens/series/01_dexter_ressurreicao.jpg" alt="Pôster de Dexter: Ressurreição"><div class="legenda"><h3>Dexter: Ressurreição</h3><p>2025–</p><p>★ 9,0</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt31614143/"><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt="Pôster de O Assassinato de JonBenét Ramsey"><div class="legenda"><h3>O Assassinato de JonBenét Ramsey</h3><p>2026</p><p>★ 6,9</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt7441658/"><img src="../imagens/series/03_black_clover.jpg" alt="Pôster de Black Clover"><div class="legenda"><h3>Black Clover</h3><p>2017–2026</p><p>★ 8,3</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt37196475/"><img src="../imagens/series/04_frisco_king.jpg" alt="Pôster de Frisco King"><div class="legenda"><h3>Frisco King</h3><p>2026–</p><p>★ 7,1</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt26598805/"><img src="../imagens/series/05_noturno.jpg" alt="Pôster de Noturno"><div class="legenda"><h3>Noturno</h3><p>2026–</p><p>★ 7,2</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt11691774/"><img src="../imagens/series/06_only_murders_in_the_building.jpg" alt="Pôster de Only Murders in the Building"><div class="legenda"><h3>Only Murders in the Building</h3><p>2021–</p><p>★ 8,0</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt9813792/"><img src="../imagens/series/07_origem.jpg" alt="Pôster de Origem"><div class="legenda"><h3>Origem</h3><p>2022–</p><p>★ 7,7</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt36475261/"><img src="../imagens/series/08_orgulho_e_preconceito.jpg" alt="Pôster de Orgulho e Preconceito"><div class="legenda"><h3>Orgulho e Preconceito</h3><p>2026</p><p>★ 6,6</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt16358384/"><img src="../imagens/series/09_tulsa_king.jpg" alt="Pôster de Tulsa King"><div class="legenda"><h3>Tulsa King</h3><p>2022–</p><p>★ 7,9</p></div></a>
+        <a class="quadro" href="https://www.imdb.com/pt/title/tt13918446/"><img src="../imagens/series/10_harry_potter.jpg" alt="Pôster de Harry Potter"><div class="legenda"><h3>Harry Potter</h3><p>2026–</p><p>Sem nota</p></div></a>
+      </div>
+    </section>
+  </main>
+  <footer>Dados e pôsteres: IMDb, 25/12/2026</footer>
+</body>
+</html>
