@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ideia 3: Parede - topo do CinePipoca</title>
+  <link rel="stylesheet" href="topo_estilo.css">
+  <style>
+    .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+    .destaque .botoes .botao { margin-top: 20px; }
+    .trailer { border-color: var(--manteiga); background-color: var(--manteiga); font-family: inherit; font-weight: inherit; line-height: inherit; cursor: pointer; }
+    .trailer:hover { background-color: var(--creme); }
+    .trailer[hidden] { display: none; }
+    dialog { width: min(1100px, 92vw, calc((100svh - 140px) * 1.777)); margin: auto; border: 7px solid #fff; background: #000; }
+    dialog[open] { overflow: visible; }
+    .fechar { position: absolute; right: -7px; bottom: calc(100% + 17px); padding: 8px 16px; border: 0; background: var(--creme); color: var(--tinta); font: 500 16px var(--texto); cursor: pointer; }
+    dialog::backdrop { background: #120304e6; }
+    dialog iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    .ideias { display: flex; justify-content: center; gap: 28px; padding: 28px 24px; font-size: 17px; }
+    .ideias [aria-current] { color: var(--vermelho); }
+
+    .abertura { overflow: hidden; isolation: isolate; min-height: calc(100svh - 72px); display: flex; flex-direction: column; background: var(--vinho-escuro); }
+    .parede { position: absolute; inset: -25% -10%; z-index: -2; display: grid; align-content: center; gap: 18px; rotate: -8deg; }
+    .fila { display: flex; gap: 18px; width: max-content; animation: correr 90s linear infinite; }
+    .fila:nth-child(even) { animation-direction: reverse; animation-duration: 110s; }
+    .fila img { width: clamp(120px, 21svh, 230px); aspect-ratio: 2 / 3; object-fit: cover; border: 5px solid #fff; }
+    .abertura::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 62% 58% at 50% 55%, #4a0a0df5 35%, #5a0d1199 75%, #5a0d1170), linear-gradient(#3d090cf2, #3d090c00 22%); }
+    .centro { width: 100%; margin: auto; padding: 0 0 24px; text-align: center; }
+    .centro h2 { margin: 6px 0 8px; font-family: var(--serifa); font-size: clamp(32px, 3.4vw, 52px); font-weight: 500; line-height: 1.1; }
+    .centro .botoes { justify-content: center; margin-top: 26px; }
+    @media (max-width: 500px) { .centro .botao { padding: 12px 20px; } }
+    .centro .estrela { color: var(--manteiga); }
+    .animado .centro > :not(h1) { animation: surgir 1s 0.8s var(--suave) backwards; }
+    .centro .letreiro { margin-bottom: 0.2em; }
+  </style>
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('animado');</script>
+</head>
+<body>
+  <div class="abertura">
+    <header>
+      <nav aria-label="Principal">
+        <a href="../index.html#filmes">Filmes</a>
+        <a href="../index.html#series">Séries</a>
+      </nav>
+      <a href="../index.html" class="marca" aria-label="CinePipoca, página inicial">
+        <svg viewBox="0 0 48 52" width="44" height="48" aria-hidden="true">
+          <path fill="currentColor" d="M8 20a6 6 0 0 1 1-11 8 8 0 0 1 13-4 8 8 0 0 1 13 2 7 7 0 0 1 5 13Z"/>
+          <path fill="currentColor" d="M6 23h8l3 27h-6Zm12 0h12l-2 27h-8Zm16 0h8l-5 27h-6Z"/>
+        </svg>
+      </a>
+      <a href="../index.html#series" class="botao">Ver as séries</a>
+    </header>
+    <div class="parede" aria-hidden="true"><div class="fila"><img src="../imagens/filmes/01_vingadores_doutor_destino.jpg" alt=""><img src="../imagens/series/01_dexter_ressurreicao.jpg" alt=""><img src="../imagens/filmes/02_duna_parte_tres.jpg" alt=""><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt=""><img src="../imagens/filmes/03_ray_gunn.jpg" alt=""><img src="../imagens/series/03_black_clover.jpg" alt=""><img src="../imagens/filmes/04_duna.jpg" alt=""><img src="../imagens/filmes/01_vingadores_doutor_destino.jpg" alt=""><img src="../imagens/series/01_dexter_ressurreicao.jpg" alt=""><img src="../imagens/filmes/02_duna_parte_tres.jpg" alt=""><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt=""><img src="../imagens/filmes/03_ray_gunn.jpg" alt=""><img src="../imagens/series/03_black_clover.jpg" alt=""><img src="../imagens/filmes/04_duna.jpg" alt=""><img src="../imagens/filmes/01_vingadores_doutor_destino.jpg" alt=""><img src="../imagens/series/01_dexter_ressurreicao.jpg" alt=""><img src="../imagens/filmes/02_duna_parte_tres.jpg" alt=""><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt=""><img src="../imagens/filmes/03_ray_gunn.jpg" alt=""><img src="../imagens/series/03_black_clover.jpg" alt=""><img src="../imagens/filmes/04_duna.jpg" alt=""><img src="../imagens/filmes/01_vingadores_doutor_destino.jpg" alt=""><img src="../imagens/series/01_dexter_ressurreicao.jpg" alt=""><img src="../imagens/filmes/02_duna_parte_tres.jpg" alt=""><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt=""><img src="../imagens/filmes/03_ray_gunn.jpg" alt=""><img src="../imagens/series/03_black_clover.jpg" alt=""><img src="../imagens/filmes/04_duna.jpg" alt=""></div><div class="fila"><img src="../imagens/series/04_frisco_king.jpg" alt=""><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt=""><img src="../imagens/series/05_noturno.jpg" alt=""><img src="../imagens/filmes/06_vingadores_guerras_secretas.jpg" alt=""><img src="../imagens/series/06_only_murders_in_the_building.jpg" alt=""><img src="../imagens/filmes/07_duna_parte_dois.jpg" alt=""><img src="../imagens/series/07_origem.jpg" alt=""><img src="../imagens/series/04_frisco_king.jpg" alt=""><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt=""><img src="../imagens/series/05_noturno.jpg" alt=""><img src="../imagens/filmes/06_vingadores_guerras_secretas.jpg" alt=""><img src="../imagens/series/06_only_murders_in_the_building.jpg" alt=""><img src="../imagens/filmes/07_duna_parte_dois.jpg" alt=""><img src="../imagens/series/07_origem.jpg" alt=""><img src="../imagens/series/04_frisco_king.jpg" alt=""><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt=""><img src="../imagens/series/05_noturno.jpg" alt=""><img src="../imagens/filmes/06_vingadores_guerras_secretas.jpg" alt=""><img src="../imagens/series/06_only_murders_in_the_building.jpg" alt=""><img src="../imagens/filmes/07_duna_parte_dois.jpg" alt=""><img src="../imagens/series/07_origem.jpg" alt=""><img src="../imagens/series/04_frisco_king.jpg" alt=""><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt=""><img src="../imagens/series/05_noturno.jpg" alt=""><img src="../imagens/filmes/06_vingadores_guerras_secretas.jpg" alt=""><img src="../imagens/series/06_only_murders_in_the_building.jpg" alt=""><img src="../imagens/filmes/07_duna_parte_dois.jpg" alt=""><img src="../imagens/series/07_origem.jpg" alt=""></div><div class="fila"><img src="../imagens/series/07_origem.jpg" alt=""><img src="../imagens/filmes/08_dia_ruim.jpg" alt=""><img src="../imagens/series/08_orgulho_e_preconceito.jpg" alt=""><img src="../imagens/filmes/09_tudo_pode_ser_visto.jpg" alt=""><img src="../imagens/series/09_tulsa_king.jpg" alt=""><img src="../imagens/filmes/10_missao_resgate_de_natal.jpg" alt=""><img src="../imagens/series/10_harry_potter.jpg" alt=""><img src="../imagens/series/07_origem.jpg" alt=""><img src="../imagens/filmes/08_dia_ruim.jpg" alt=""><img src="../imagens/series/08_orgulho_e_preconceito.jpg" alt=""><img src="../imagens/filmes/09_tudo_pode_ser_visto.jpg" alt=""><img src="../imagens/series/09_tulsa_king.jpg" alt=""><img src="../imagens/filmes/10_missao_resgate_de_natal.jpg" alt=""><img src="../imagens/series/10_harry_potter.jpg" alt=""><img src="../imagens/series/07_origem.jpg" alt=""><img src="../imagens/filmes/08_dia_ruim.jpg" alt=""><img src="../imagens/series/08_orgulho_e_preconceito.jpg" alt=""><img src="../imagens/filmes/09_tudo_pode_ser_visto.jpg" alt=""><img src="../imagens/series/09_tulsa_king.jpg" alt=""><img src="../imagens/filmes/10_missao_resgate_de_natal.jpg" alt=""><img src="../imagens/series/10_harry_potter.jpg" alt=""><img src="../imagens/series/07_origem.jpg" alt=""><img src="../imagens/filmes/08_dia_ruim.jpg" alt=""><img src="../imagens/series/08_orgulho_e_preconceito.jpg" alt=""><img src="../imagens/filmes/09_tudo_pode_ser_visto.jpg" alt=""><img src="../imagens/series/09_tulsa_king.jpg" alt=""><img src="../imagens/filmes/10_missao_resgate_de_natal.jpg" alt=""><img src="../imagens/series/10_harry_potter.jpg" alt=""></div><div class="fila"><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt=""><img src="../imagens/filmes/03_ray_gunn.jpg" alt=""><img src="../imagens/series/03_black_clover.jpg" alt=""><img src="../imagens/filmes/04_duna.jpg" alt=""><img src="../imagens/series/04_frisco_king.jpg" alt=""><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt=""><img src="../imagens/series/05_noturno.jpg" alt=""><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt=""><img src="../imagens/filmes/03_ray_gunn.jpg" alt=""><img src="../imagens/series/03_black_clover.jpg" alt=""><img src="../imagens/filmes/04_duna.jpg" alt=""><img src="../imagens/series/04_frisco_king.jpg" alt=""><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt=""><img src="../imagens/series/05_noturno.jpg" alt=""><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt=""><img src="../imagens/filmes/03_ray_gunn.jpg" alt=""><img src="../imagens/series/03_black_clover.jpg" alt=""><img src="../imagens/filmes/04_duna.jpg" alt=""><img src="../imagens/series/04_frisco_king.jpg" alt=""><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt=""><img src="../imagens/series/05_noturno.jpg" alt=""><img src="../imagens/series/02_o_assassinato_de_jonbenet_ramsey.jpg" alt=""><img src="../imagens/filmes/03_ray_gunn.jpg" alt=""><img src="../imagens/series/03_black_clover.jpg" alt=""><img src="../imagens/filmes/04_duna.jpg" alt=""><img src="../imagens/series/04_frisco_king.jpg" alt=""><img src="../imagens/filmes/05_em_nome_de_outro.jpg" alt=""><img src="../imagens/series/05_noturno.jpg" alt=""></div></div>
+    <div class="centro">
+      <h1 class="letreiro pronto">CinePipoca</h1>
+      <p class="lugar">1º lugar entre os filmes</p>
+        <h2>Vingadores: Doutor Destino</h2>
+        <p class="info">2026 · 2h 30m · 14 · <span class="estrela">★ 6,6</span></p>
+        <div class="botoes"><button class="botao trailer" type="button">▶ Ver trailer</button><a class="botao imdb" href="https://www.imdb.com/pt/title/tt21357150/">Ver no IMDb</a></div>
+    </div>
+  </div>
+  <div class="faixa" aria-hidden="true"><div class="trilho"><span>Duna: Parte Três</span><span>Ray Gunn</span><span>Duna</span><span>Em Nome de Outro</span><span>Vingadores: Guerras Secretas</span><span>Duna: Parte Dois</span><span>Dia Ruim</span><span>Tudo Pode Ser Visto</span><span>Missão Resgate de Natal</span><span>Dexter: Ressurreição</span><span>O Assassinato de JonBenét Ramsey</span><span>Black Clover</span><span>Frisco King</span><span>Noturno</span><span>Only Murders in the Building</span><span>Origem</span><span>Orgulho e Preconceito</span><span>Tulsa King</span><span>Harry Potter</span><span>Duna: Parte Três</span><span>Ray Gunn</span><span>Duna</span><span>Em Nome de Outro</span><span>Vingadores: Guerras Secretas</span><span>Duna: Parte Dois</span><span>Dia Ruim</span><span>Tudo Pode Ser Visto</span><span>Missão Resgate de Natal</span><span>Dexter: Ressurreição</span><span>O Assassinato de JonBenét Ramsey</span><span>Black Clover</span><span>Frisco King</span><span>Noturno</span><span>Only Murders in the Building</span><span>Origem</span><span>Orgulho e Preconceito</span><span>Tulsa King</span><span>Harry Potter</span></div></div>
+  <nav class="ideias" aria-label="Ideias"><a href="topo_1_leque.html">1. Leque</a><a href="topo_2_telao.html">2. Telão</a><a href="topo_3_parede.html" aria-current=page>3. Parede</a><a href="topo_4_leque_trailer.html">4. Leque com trailer</a></nav>
+  <dialog aria-label="Trailer"></dialog>
+  <script>
+    // Aberta direto do computador (file://), a página não pode exibir o YouTube: o trailer abre em outra aba
+    let TRAILER = 'jG9NPasgzRM';
+    const naInternet = location.protocol.startsWith('http');
+    const video = (opcoes) => `<iframe src="https://www.youtube-nocookie.com/embed/${TRAILER}?${opcoes}" title="Trailer" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    const janela = document.querySelector('dialog');
+    document.querySelectorAll('.trailer').forEach((botao) => botao.addEventListener('click', () => {
+      if (!naInternet) return window.open(`https://www.youtube.com/watch?v=${TRAILER}`, '_blank', 'noopener');
+      janela.innerHTML = '<button class="fechar" type="button">Fechar ✕</button>' + video('autoplay=1');
+      janela.showModal();
+    }));
+    janela.addEventListener('close', () => { janela.innerHTML = ''; });
+    janela.addEventListener('click', () => janela.close());
+  </script>
+</body>
+</html>

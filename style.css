@@ -1,16 +1,60 @@
+/* ===== Fontes (arquivos na pasta fontes/) ===== */
+@font-face {
+  font-family: "Libre Caslon Condensed";
+  src: url("fontes/libre-caslon-condensed.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mrs Saint Delafield";
+  src: url("fontes/mrs-saint-delafield.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fontes/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 /* ===== Configurações gerais ===== */
+:root {
+  --vinho: #7a1014;
+  --vinho-escuro: #3d090c;
+  --creme: #f6efe5;
+  --tinta: #231614;
+  --vermelho: #c4202a;
+  --manteiga: #ffc145; /* o amarelo da pipoca */
+
+  --serifa: "Libre Caslon Condensed", Georgia, serif;
+  --texto: "Instrument Sans", Arial, sans-serif;
+  --mao: "Mrs Saint Delafield", cursive;
+
+  --suave: cubic-bezier(0.16, 1, 0.3, 1);
+  /* granulado de filme, por cima dos fundos escuros */
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  /* margem dos lados: centraliza o conteúdo em 960px nas telas grandes */
-  --lateral: max(40px, calc((100% - 960px) / 2));
-  background-color: #14161c;
-  color: #f2f2f2;
-  font-family: Arial, Helvetica, sans-serif;
+  /* margem dos lados: o conteúdo ocupa no máximo 1400px */
+  --lateral: max(24px, calc((100% - 1400px) / 2));
+  overflow-x: clip;
+  background-color: var(--creme);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-weight: 500;
   line-height: 1.5;
 }
 
@@ -19,340 +63,842 @@ a {
   text-decoration: none;
 }
 
-/* ===== Cabeçalho ===== */
-header {
-  display: flex; /* coloca o nome e o menu lado a lado */
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px var(--lateral);
-  background-color: #1d2028;
+:focus-visible {
+  outline: 3px solid var(--manteiga);
+  outline-offset: 4px;
 }
 
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  color: #ffc145;
-}
-
-nav a {
-  margin-left: 20px;
-}
-
-nav a:hover {
-  color: #ffc145;
-}
-
-/* ===== Pôsteres ===== */
 .poster {
   display: block;
   width: 100%;
   aspect-ratio: 2 / 3; /* proporção de um pôster de cinema */
   object-fit: cover; /* preenche o espaço sem deformar a imagem */
-  border-radius: 8px;
 }
 
-/* ===== Destaque ===== */
-.destaque {
-  position: relative; /* o banner se posiciona em relação a este bloco */
-  display: flex; /* texto de um lado, pôster do outro */
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
-  padding: 40px var(--lateral);
-  background-color: #24365c; /* aparece se o filme não tiver banner */
+.manuscrito {
+  font-family: var(--mao);
+  font-weight: 400;
+  line-height: 1;
 }
 
-/* Imagem de fundo do destaque */
-.banner {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 5%; /* mostra mais a parte de cima, onde estão os rostos */
+/* Botão com moldura dupla */
+.botao {
+  display: inline-block;
+  padding: 12px 32px;
+  border: 1px solid var(--creme);
+  background-color: var(--creme);
+  color: var(--tinta);
+  font-size: 17px;
+  box-shadow: inset 0 0 0 3px var(--vinho);
+  transition: background-color 0.3s, box-shadow 0.4s var(--suave);
 }
 
-/* Com banner, o destaque fica mais alto para a imagem aparecer melhor */
-.destaque:has(.banner) {
-  min-height: 560px;
+.botao:hover {
+  background-color: var(--manteiga);
+  box-shadow: inset 0 0 0 0 var(--vinho);
 }
 
-/* Camada escura sobre o banner, mais forte do lado do texto */
-.banner + div::before {
+/* ===== Abertura ===== */
+.abertura {
+  position: relative;
+  isolation: isolate; /* o trailer fica atrás de tudo, mas só dentro deste bloco */
+  overflow: hidden;
+  padding-bottom: 36px;
+  background-color: var(--vinho-escuro);
+  color: var(--creme);
+}
+
+/* Véu vinho sobre o trailer: mantém a cor do site e deixa os textos legíveis */
+.abertura::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to right, #14161c8c 20%, #14161c66 50%, #14161c00 75%);
+  background:
+    linear-gradient(90deg, #3d090c99, #3d090c00 38%, #3d090c00 68%, #3d090c99),
+    linear-gradient(#3d090c80, #5a0d111a 45%, #3d090c59);
 }
 
-/* Sombra nas letras, para ler bem sobre a imagem */
-.banner + div {
-  text-shadow: 0 1px 3px #000000e6, 0 0 14px #000000b3;
+.abertura :is(nav, .letreiro, .destaque-texto > :not(.botoes), .destaque-nota) {
+  text-shadow: 0 1px 3px #1f0406b3, 0 0 22px #1f0406cc;
 }
 
-.banner + div .botao {
-  text-shadow: none;
+.fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  container-type: size;
 }
 
-/* Texto e pôster ficam na frente do banner */
-.destaque > div,
-.destaque .poster {
-  z-index: 1;
+/* O pôster desfocado aparece enquanto o trailer carrega, ou quando não há trailer */
+.fundo::before {
+  content: "";
+  position: absolute;
+  inset: -60px;
+  background: var(--poster) center / cover;
+  filter: blur(32px) saturate(1.2);
+  transition: background-image 0.8s;
 }
 
-.destaque h1 {
-  margin-bottom: 10px;
-  font-size: 48px;
-  line-height: 1.1;
+/* O vídeo cobre o topo inteiro; é maior e fica mais para baixo, para esconder as tarjas pretas e as legendas */
+.fundo iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  border: 0;
+  translate: -50% -39%;
+  scale: 1.5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s;
 }
 
-.destaque p {
-  margin-bottom: 8px;
+.fundo.tocando iframe {
+  opacity: 1;
 }
 
-.destaque .poster {
-  width: 200px;
+header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* a marca fica exatamente no meio */
+  align-items: center;
+  padding: 18px var(--lateral) 0;
 }
 
-.botao {
+header nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--suave), color 0.3s;
+}
+
+nav a:hover {
+  background-size: 100% 1px;
+  color: var(--manteiga);
+}
+
+header .botao {
+  justify-self: end;
+}
+
+.marca {
+  color: var(--manteiga);
+}
+
+.marca svg {
+  display: block;
+  transition: rotate 0.5s var(--suave);
+}
+
+.marca:hover svg {
+  rotate: -12deg;
+}
+
+/* O nome do site, de ponta a ponta da tela */
+.letreiro {
+  font-family: var(--serifa);
+  font-size: 22.6vw;
+  font-weight: 500;
+  font-kerning: none; /* as letras são separadas para a animação */
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  padding-right: 0.04em; /* compensa o espaço negativo da última letra */
+  text-align: center;
+  white-space: nowrap;
+}
+
+.letreiro span {
   display: inline-block;
-  margin-top: 16px;
-  padding: 12px 24px;
-  background-color: #ffc145;
-  color: #14161c;
-  font-weight: bold;
-  border-radius: 6px;
 }
 
-.botao:hover {
-  background-color: #ffd47d;
+/* No topo o nome é menor, para o destaque e a faixa caberem na mesma tela */
+@media (min-width: 801px) {
+  .abertura .letreiro {
+    font-size: min(16vw, 29svh);
+  }
+}
+
+/* ===== Destaque: leque com os 5 primeiros filmes ===== */
+.destaque {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  padding: 0 var(--lateral);
+}
+
+.destaque-texto {
+  z-index: 6; /* na frente das fotos */
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  max-width: 290px;
+  min-height: 230px;
+}
+
+.destaque h2 {
+  margin: 6px 0 8px;
+  font-family: var(--serifa);
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ver-trailer {
+  border-color: var(--manteiga);
+  background-color: var(--manteiga);
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.ver-trailer:hover {
+  background-color: var(--creme);
+}
+
+.ver-trailer[hidden] {
+  display: none;
+}
+
+.destaque-nota {
+  z-index: 6;
+  text-align: right;
+}
+
+.numero {
+  font-family: var(--serifa);
+  font-size: clamp(56px, 6.5vw, 100px);
+  line-height: 1;
+}
+
+.leque {
+  --largura: clamp(170px, 25svh, 300px);
+  position: relative;
+  width: calc(var(--largura) * 2.5);
+  height: calc(var(--largura) * 1.5 + 66px);
+}
+
+/* --p é o lugar da foto no leque, de -2 (esquerda) a 2 (direita); --d é a distância até a da frente */
+.foto-leque {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--largura) / 2);
+  z-index: calc(5 - var(--d));
+  width: var(--largura);
+  padding: 7px 7px 0;
+  border: 0;
+  background-color: #fff;
+  color: var(--tinta);
+  font: 500 28px/1.2 var(--serifa);
+  cursor: pointer;
+  transform-origin: 50% 120%;
+  transform: translateX(calc(var(--p) * 36%)) rotate(calc(var(--p) * 9deg - 1deg)) scale(calc(1 - var(--d) * 0.09));
+  filter: brightness(calc(1 - var(--d) * 0.2));
+  box-shadow: 0 18px 40px #1f040699;
+  transition: transform 0.9s var(--suave), filter 0.6s;
+}
+
+/* Posições iniciais; depois o script.js muda */
+.foto-leque:nth-child(1) { --p: 0; --d: 0; }
+.foto-leque:nth-child(2) { --p: 1; --d: 1; }
+.foto-leque:nth-child(3) { --p: 2; --d: 2; }
+.foto-leque:nth-child(4) { --p: -2; --d: 2; }
+.foto-leque:nth-child(5) { --p: -1; --d: 1; }
+
+.foto-leque:hover {
+  filter: none;
+}
+
+.foto-leque span {
+  display: block;
+  padding: 8px 0;
+}
+
+/* Barrinha que enche na foto da frente: no fim, o script.js passa para o próximo filme */
+.animado .foto-leque.frente::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--vermelho);
+  transform-origin: left;
+  animation: encher 20s linear both; /* tempo de cada filme */
+}
+
+/* Pausa com o mouse no leque, pelo teclado, com o trailer aberto ou com o topo fora da tela */
+.destaque:has(.leque:hover, .botoes:hover, :focus-visible) .frente::after,
+.abertura.longe .frente::after,
+body:has(.cinema[open]) .frente::after {
+  animation-play-state: paused;
+}
+
+@keyframes encher {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ===== Trailer em tamanho grande ===== */
+.cinema {
+  width: min(1100px, 92vw, calc((100svh - 140px) * 1.777));
+  margin: auto;
+  border: 7px solid #fff;
+  background-color: #000;
+}
+
+.cinema[open] {
+  overflow: visible; /* o botão de fechar fica para fora da moldura */
+}
+
+.cinema::backdrop {
+  background-color: #120304e6;
+}
+
+.cinema iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.fechar {
+  position: absolute;
+  right: -7px;
+  bottom: calc(100% + 17px);
+  padding: 8px 16px;
+  border: 0;
+  background-color: var(--creme);
+  color: var(--tinta);
+  font: 500 16px var(--texto);
+  cursor: pointer;
+}
+
+/* ===== Faixa com os títulos ===== */
+.faixa {
+  overflow: hidden;
+  background-color: var(--tinta);
+  color: var(--creme);
+}
+
+.trilho {
+  display: flex;
+  width: max-content;
+  min-height: 72px;
+  align-items: center;
+  font-family: var(--serifa);
+  font-size: 25px;
+  white-space: nowrap;
+  animation: correr 70s linear infinite;
+}
+
+.trilho span::after {
+  content: "✦";
+  margin: 0 28px;
+  color: var(--manteiga);
+  font-size: 16px;
+}
+
+.faixa:hover .trilho {
+  animation-play-state: paused;
+}
+
+/* A lista está repetida duas vezes, então andar metade volta ao começo sem salto */
+@keyframes correr {
+  to {
+    translate: -50%;
+  }
+}
+
+/* ===== Frase ===== */
+.frase {
+  padding: clamp(90px, 13vw, 180px) 0;
+  text-align: center;
+}
+
+.frase h2 {
+  max-width: 17ch;
+  margin: 0 auto 24px;
+  padding: 0 16px;
+  font-family: var(--serifa);
+  font-size: clamp(46px, 7vw, 100px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.frase em {
+  color: var(--vermelho);
+  font-style: normal;
+}
+
+.frase > p {
+  max-width: 48ch;
+  margin: 0 auto;
+  padding: 0 24px;
+  font-size: 19px;
+  text-wrap: balance;
+}
+
+/* A imagem larga encosta na seção de filmes */
+.frase:has(.cena) {
+  padding-bottom: 0;
+}
+
+/* Imagem larga: começa como uma tira e se abre conforme a página rola */
+.cena {
+  margin-top: clamp(56px, 7vw, 100px);
+  overflow: hidden;
+}
+
+.cena img {
+  display: block;
+  width: 100%;
+  height: min(90svh, 56.25vw);
+  object-fit: cover;
+  object-position: center 15%;
 }
 
 /* ===== Filmes e séries ===== */
 .catalogo {
-  padding: 8px var(--lateral);
+  padding: clamp(70px, 8vw, 120px) var(--lateral);
+}
+
+.escuro {
+  background: var(--grao), linear-gradient(#5a0d11, var(--vinho-escuro));
+  color: var(--creme);
 }
 
 .titulo {
-  display: flex; /* título de um lado, número da página do outro */
-  justify-content: space-between;
-  align-items: center;
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 48px;
 }
 
 .titulo h2 {
-  line-height: 1.2;
+  font-family: var(--serifa);
+  font-size: clamp(110px, 16vw, 250px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Escrito à mão por cima do título */
+.titulo .manuscrito {
+  position: absolute;
+  right: -32%;
+  bottom: -24%;
+  padding: 0.1em 0.3em;
+  color: var(--vermelho);
+  font-size: clamp(52px, 7vw, 110px);
+  white-space: nowrap;
+  rotate: -7deg;
+}
+
+.escuro .manuscrito {
+  color: var(--manteiga);
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.controles p:first-child {
+  margin-right: auto;
+  font-family: var(--serifa);
+  font-size: 26px;
 }
 
 .contador {
-  color: #b4b8c2;
-  font-size: 14px;
+  white-space: nowrap;
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Lista em uma linha só, que desliza para o lado */
-.carrossel {
-  position: relative; /* as setas se posicionam em relação a este bloco */
-}
-
 .cartoes {
   --por-pagina: 5; /* quantos cartões aparecem de cada vez */
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - (var(--por-pagina) - 1) * 20px) / var(--por-pagina));
-  gap: 20px;
-  /* espaço para o cartão crescer sem ser cortado; a margem negativa mantém o alinhamento */
-  padding: 20px 12px 12px;
-  margin: 0 -12px;
-  scroll-padding: 0 12px;
+  grid-auto-columns: calc((100% - (var(--por-pagina) - 1) * 24px) / var(--por-pagina));
+  gap: 24px;
+  /* espaço para a foto girar e crescer sem ser cortada; a margem negativa mantém o alinhamento */
+  padding: 36px 24px 48px;
+  margin: 0 -24px;
+  scroll-padding: 0 24px;
   overflow-x: auto;
   scroll-behavior: smooth; /* animação ao trocar de página */
   scroll-snap-type: x mandatory; /* para sempre no começo de um cartão */
   scrollbar-width: none;
 }
 
+/* O cartão fica parado (a rolagem para nele); quem gira e se mexe é a foto de dentro */
 .cartao {
   scroll-snap-align: start;
-  transition: transform 0.25s ease;
 }
 
-/* Com o mouse em cima (ou pelo teclado), o cartão sobe e dá um leve zoom */
-@media (hover: hover) {
-  .cartao:hover {
-    transform: translateY(-4px) scale(1.06);
-  }
+.cartao:focus-visible {
+  outline: none;
+}
 
+.foto {
+  height: 100%;
+  padding: 7px 7px 16px;
+  background-color: #fff;
+  color: var(--tinta);
+  rotate: var(--torto);
+  box-shadow: 0 10px 24px #1f040633;
+  transition: rotate 0.5s var(--suave), transform 0.3s ease-out, box-shadow 0.3s;
+}
+
+.cartao:nth-child(4n + 1) { --torto: -1.6deg; }
+.cartao:nth-child(4n + 2) { --torto: 1.1deg; }
+.cartao:nth-child(4n + 3) { --torto: -0.7deg; }
+.cartao:nth-child(4n) { --torto: 1.8deg; }
+
+/* Com o mouse em cima (ou pelo teclado), a foto endireita e vem para a frente */
+.cartao:hover .foto,
+.cartao:focus-visible .foto {
+  rotate: 0deg;
   /* O script.js muda --girar-x e --girar-y conforme a posição do mouse */
-  .cartao:hover .poster {
-    transform: perspective(800px) rotateX(var(--girar-x, 0deg)) rotateY(var(--girar-y, 0deg));
-  }
+  transform: translateY(-8px) scale(1.03) perspective(900px) rotateX(var(--girar-x, 0deg)) rotateY(var(--girar-y, 0deg));
+  box-shadow: 0 22px 40px #1f040680;
 }
 
-.cartao:focus-visible {
-  transform: translateY(-4px) scale(1.06);
+.cartao:focus-visible .foto {
+  outline: 3px solid var(--manteiga);
 }
 
-.cartao .poster {
-  transition: box-shadow 0.25s ease, transform 0.15s ease-out;
+.foto h3,
+.foto p {
+  padding: 0 9px;
 }
 
-.cartao:hover .poster {
-  box-shadow: 0 6px 12px #000000b3;
+.foto h3 {
+  margin: 14px 0 4px;
+  font-family: var(--serifa);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
-.cartao:focus-visible {
-  outline: 3px solid #ffc145;
-  outline-offset: -3px;
+.foto p {
+  color: #6b5a55;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.foto .nota {
+  margin-top: 6px;
+  color: var(--vermelho);
+  font-family: var(--serifa);
+  font-size: 21px;
 }
 
 .seta {
-  position: absolute;
-  top: calc(50% - 70px); /* mais ou menos no meio dos pôsteres */
-  z-index: 1;
-  width: 48px;
-  height: 48px;
-  border: none;
-  border-radius: 50%;
-  background-color: #ffc145;
-  color: #14161c;
-  font-size: 20px;
+  width: 52px;
+  height: 44px;
+  border: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: 20px var(--texto);
   cursor: pointer;
-  transition: scale 0.2s, opacity 0.2s;
+  transition: background-color 0.3s, color 0.3s, opacity 0.3s;
 }
 
-.anterior {
-  left: -24px;
-}
+.anterior { --lado: -4px; }
+.proxima { --lado: 4px; }
 
-.proxima {
-  right: -24px;
-}
-
-.seta:hover {
-  background-color: #ffd47d;
-  scale: 1.15;
-  animation: empurrar 0.7s ease-in-out infinite alternate;
-}
-
-.seta:active {
-  scale: 0.9; /* afunda ao clicar */
+.seta:hover:enabled {
+  background-color: var(--manteiga);
+  color: var(--tinta);
+  animation: empurrar 0.6s ease-in-out infinite alternate;
 }
 
 /* A seta balança para o lado que ela aponta */
-.anterior {
-  --lado: -5px;
-}
-
-.proxima {
-  --lado: 5px;
-}
-
 @keyframes empurrar {
   to {
     translate: var(--lado);
   }
 }
 
-.seta:focus-visible {
-  outline: 3px solid #f2f2f2;
-}
-
-/* Some quando não há mais páginas naquele lado, mas ainda segura o clique:
-   assim, clicar rápido demais não abre o filme que está embaixo */
 .seta:disabled {
-  opacity: 0;
+  opacity: 0.35;
   cursor: default;
-}
-
-.cartao .poster {
-  margin-bottom: 10px;
-}
-
-.cartao h3 {
-  font-size: 16px;
-  line-height: 1.3;
-}
-
-.cartao:hover h3 {
-  color: #ffc145;
-}
-
-.cartao p {
-  color: #b4b8c2;
-  font-size: 13px;
-}
-
-.cartao .nota {
-  color: #ffc145;
-  font-weight: bold;
 }
 
 /* ===== Rodapé ===== */
 footer {
-  padding: 25px 40px;
-  background-color: #1d2028;
-  text-align: center;
-  font-size: 14px;
+  overflow: hidden;
+  padding-top: 90px;
+  background: var(--grao), linear-gradient(var(--tinta), var(--vinho-escuro));
+  color: var(--creme);
+}
+
+.rodape-topo,
+.rodape-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 24px 40px;
+}
+
+.rodape-topo {
+  align-items: end;
+}
+
+.rodape-topo .manuscrito {
+  padding: 0.1em 0.2em;
+  color: var(--manteiga);
+  font-size: clamp(80px, 10vw, 140px);
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  font-size: 18px;
+}
+
+.rodape-base {
+  padding-top: 24px;
+  border-top: 1px solid #f6efe533;
+  font-size: 15px;
+}
+
+footer .letreiro {
+  margin-bottom: -0.1em;
+}
+
+/* ===== Animações ao rolar (a classe "animado" é posta no <head>) ===== */
+/* O script.js separa os títulos em palavras e põe "visivel" quando eles aparecem na tela */
+.animado .palavras:not(.pronto),
+.animado .palavras span,
+.animado .revelar {
+  opacity: 0;
+}
+
+.animado .palavras span {
+  display: inline-block;
+  translate: 0 0.35em;
+  filter: blur(10px);
+  transition: opacity 0.9s, translate 1.1s var(--suave), filter 0.9s;
+  transition-delay: calc(var(--i) * 80ms);
+}
+
+.animado .palavras.visivel span {
+  opacity: 1;
+  translate: 0;
+  filter: none;
+}
+
+.animado .revelar {
+  translate: 0 24px;
+  transition: opacity 0.9s 0.4s, translate 1.1s 0.4s var(--suave);
+}
+
+.animado .revelar.visivel {
+  opacity: 1;
+  translate: 0;
+}
+
+/* O texto manuscrito aparece da esquerda para a direita, como se fosse escrito */
+.animado :is(.titulo, .rodape-topo) .manuscrito {
+  clip-path: inset(-30% 100% -30% -10%);
+  transition: clip-path 1.6s 0.5s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.animado :is(.titulo, .rodape-topo) .manuscrito.visivel {
+  clip-path: inset(-30% -10% -30% -10%);
+}
+
+/* Entrada da abertura */
+.animado .abertura .letreiro:not(.pronto) {
+  opacity: 0;
+}
+
+.animado .abertura .letreiro span {
+  animation: subir 1.2s calc(var(--i) * 55ms) var(--suave) backwards;
+}
+
+.animado .leque {
+  animation: cair 1.3s 0.5s var(--suave) backwards;
+}
+
+.animado :is(.destaque-texto, .destaque-nota) {
+  animation: surgir 1s 0.9s var(--suave) backwards;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    translate: 0 45%;
+  }
+}
+
+@keyframes cair {
+  from {
+    opacity: 0;
+    translate: 0 160px;
+    rotate: 10deg;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+}
+
+/* Movimentos ligados à rolagem; navegadores sem suporte mostram tudo parado */
+@supports (animation-timeline: view()) {
+  .animado .cena {
+    animation: abrir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
+
+  .animado .cena img {
+    animation: aproximar linear both;
+    animation-timeline: view();
+  }
+
+  .animado footer .letreiro {
+    animation: subir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+@keyframes abrir {
+  from {
+    clip-path: inset(28% 22%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes aproximar {
+  from {
+    scale: 1.25;
+  }
 }
 
 /* ===== Tablet ===== */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .cartoes {
     --por-pagina: 4;
+  }
+
+  /* Leque em cima; texto e nota lado a lado embaixo */
+  .destaque {
+    grid-template-columns: 1fr auto;
+    gap: 28px 20px;
+  }
+
+  .leque {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .destaque-nota {
+    max-width: 130px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 800px) {
+  .cartoes {
+    --por-pagina: 3;
   }
 }
 
 /* ===== Celular ===== */
 @media (max-width: 500px) {
-  body {
-    --lateral: 20px;
-  }
-
-  .destaque {
-    flex-direction: column-reverse; /* pôster em cima, texto embaixo */
-    align-items: flex-start;
-  }
-
-  .destaque h1 {
-    font-size: 34px;
-  }
-
-  /* No celular o texto fica embaixo, então o escuro vem de baixo */
-  .banner + div::before {
-    background: linear-gradient(to top, #14161cf2 30%, #14161c00 70%);
-  }
-
   .cartoes {
     --por-pagina: 2;
+    gap: 16px;
+    grid-auto-columns: calc((100% - 16px) / 2);
   }
 
-  .anterior {
-    left: -12px;
+  header nav {
+    gap: 14px;
+    font-size: 15px;
   }
 
-  .proxima {
-    right: -12px;
+  header .botao {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .abertura .letreiro {
+    margin-top: 16px;
+  }
+
+  .leque {
+    --largura: 40vw;
+    width: 100%;
+  }
+
+  .titulo .manuscrito {
+    right: -14%;
+    bottom: -26%;
+  }
+
+  .controles p:first-child {
+    font-size: 21px;
+  }
+
+  .foto h3 {
+    font-size: 20px;
+  }
+
+  .foto p {
+    font-size: 13px;
   }
 }
 
 /* ===== Para quem prefere menos animações ===== */
 @media (prefers-reduced-motion: reduce) {
+  html,
   .cartoes {
     scroll-behavior: auto;
   }
 
-  .seta,
-  .cartao,
-  .cartao .poster {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
-  .seta:hover {
-    animation: none;
-  }
-
-  .cartao:hover,
-  .cartao:hover .poster,
-  .cartao:focus-visible {
+  .cartao:hover .foto,
+  .cartao:focus-visible .foto {
     transform: none;
   }
 }

@@ -15,6 +15,7 @@
       "url": "https://www.imdb.com/pt/title/tt21357150/",
       "poster_url": "https://m.media-amazon.com/images/M/MV5BNmM4YTM5NjYtMjNhZi00OGNjLWIxNzUtODRmNWU0NjZkOWQ3XkEyXkFqcGc@._V1_.jpg",
       "arquivo_imagem": "imagens/filmes/01_vingadores_doutor_destino.jpg",
+      "trailer": "jG9NPasgzRM",
       "banner": "imagens/banners/vingadores_doutor_destino.webp"
     },
     {
@@ -29,7 +30,8 @@
       "votos": "105 mil",
       "url": "https://www.imdb.com/pt/title/tt31378509/",
       "poster_url": "https://m.media-amazon.com/images/M/MV5BODRiNzNiNzYtZWE0Yy00MWZjLTk3ODAtNGFkYTUzMzcwY2I4XkEyXkFqcGc@._V1_.jpg",
-      "arquivo_imagem": "imagens/filmes/02_duna_parte_tres.jpg"
+      "arquivo_imagem": "imagens/filmes/02_duna_parte_tres.jpg",
+      "trailer": "iwNb50uScFM"
     },
     {
       "posicao": 3,
@@ -43,7 +45,8 @@
       "votos": "23 mil",
       "url": "https://www.imdb.com/pt/title/tt18270542/",
       "poster_url": "https://m.media-amazon.com/images/M/MV5BZWE0OTEzYjUtMTk2OS00Njc2LWJmYmEtMjU0NTRjYjM4YTRkXkEyXkFqcGc@._V1_.jpg",
-      "arquivo_imagem": "imagens/filmes/03_ray_gunn.jpg"
+      "arquivo_imagem": "imagens/filmes/03_ray_gunn.jpg",
+      "trailer": "VL-xjzQFWsY"
     },
     {
       "posicao": 4,
@@ -57,7 +60,8 @@
       "votos": "1,1 mi",
       "url": "https://www.imdb.com/pt/title/tt1160419/",
       "poster_url": "https://m.media-amazon.com/images/M/MV5BM2I1ZDY2N2ItY2EwMC00MGQ3LWIwMzgtNTE0ZTMzN2Q2Yzc4XkEyXkFqcGc@._V1_.jpg",
-      "arquivo_imagem": "imagens/filmes/04_duna.jpg"
+      "arquivo_imagem": "imagens/filmes/04_duna.jpg",
+      "trailer": "iPPZixap5qs"
     },
     {
       "posicao": 5,
@@ -71,7 +75,8 @@
       "votos": "24 mil",
       "url": "https://www.imdb.com/pt/title/tt38973703/",
       "poster_url": "https://m.media-amazon.com/images/M/MV5BODg2OWExMmItNzJlNi00ZjJkLTljYmYtMGMyNGM0OWI3NmRmXkEyXkFqcGc@._V1_.jpg",
-      "arquivo_imagem": "imagens/filmes/05_em_nome_de_outro.jpg"
+      "arquivo_imagem": "imagens/filmes/05_em_nome_de_outro.jpg",
+      "trailer": "GyGqb0Scsck"
     },
     {
       "posicao": 6,

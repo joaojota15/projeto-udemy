@@ -1,6 +1,188 @@
 // Quem configurou o computador para menos animações não vê os efeitos
 const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+/* ===== Textos e entrada das seções ===== */
+// Separa um texto em <span>s, para cada parte entrar em um momento diferente
+function separar(elemento, divisor) {
+  let i = 0;
+  const textos = [];
+  const busca = document.createTreeWalker(elemento, NodeFilter.SHOW_TEXT);
+  while (busca.nextNode()) textos.push(busca.currentNode);
+
+  textos.forEach((texto) => {
+    const partes = texto.data.split(divisor).filter(Boolean).map((parte) => {
+      if (!parte.trim()) return parte; // os espaços continuam soltos, para a linha poder quebrar
+      const span = document.createElement('span');
+      span.textContent = parte;
+      span.style.setProperty('--i', i++);
+      return span;
+    });
+    texto.replaceWith(...partes);
+  });
+  elemento.classList.add('pronto');
+}
+
+if (!menosMovimento.matches) {
+  document.querySelectorAll('.palavras').forEach((titulo) => separar(titulo, /(\s+)/));
+
+  const letreiro = document.querySelector('.abertura .letreiro');
+  letreiro.setAttribute('aria-label', letreiro.textContent); // o leitor de tela lê o nome inteiro
+  separar(letreiro, '');
+
+  const observador = new IntersectionObserver((itens) => {
+    itens.forEach((item) => {
+      if (!item.isIntersecting) return;
+      item.target.classList.add('visivel');
+      observador.unobserve(item.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  // O manuscrito começa recortado, e o navegador o consideraria fora da tela: observa o bloco em volta
+  document.querySelectorAll('.palavras, .revelar').forEach((e) => observador.observe(e));
+
+  const observadorManuscrito = new IntersectionObserver((itens) => {
+    itens.forEach((item) => {
+      if (item.isIntersecting) item.target.querySelector('.manuscrito').classList.add('visivel');
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.titulo, .rodape-topo').forEach((e) => observadorManuscrito.observe(e));
+}
+
+// Faixa: usa os títulos dos cartões, sem o número, repetidos duas vezes para não ter emenda
+const trilho = document.querySelector('.trilho');
+const titulos = [...document.querySelectorAll('.cartao h3')].map((h3) => h3.textContent.replace(/^\d+\. /, ''));
+[...titulos, ...titulos].forEach((titulo) => {
+  const span = document.createElement('span');
+  span.textContent = titulo;
+  trilho.append(span);
+});
+
+/* ===== Topo: leque de filmes e trailers ===== */
+const abertura = document.querySelector('.abertura');
+const destaque = document.querySelector('.destaque');
+const fundo = document.querySelector('.fundo');
+const cinema = document.querySelector('.cinema');
+const fotos = [...document.querySelectorAll('.foto-leque')];
+// Aberta direto do computador (file://), a página não pode exibir o YouTube:
+// o fundo fica com o pôster, e o botão abre o trailer em outra aba
+const naInternet = location.protocol.startsWith('http');
+const trailerNoFundo = naInternet && !menosMovimento.matches && !navigator.connection?.saveData;
+let atual = 0;
+let esperaTrailer;
+
+function criarVideo(opcoes) {
+  const quadro = document.createElement('iframe');
+  quadro.src = `https://www.youtube-nocookie.com/embed/${fotos[atual].dataset.trailer}?${new URLSearchParams(opcoes)}`;
+  quadro.title = `Trailer de ${fotos[atual].dataset.titulo}`;
+  quadro.allow = 'autoplay; encrypted-media; fullscreen';
+  quadro.referrerPolicy = 'strict-origin-when-cross-origin'; // o YouTube exige saber qual site exibe o vídeo
+  return quadro;
+}
+
+function limparFundo() {
+  clearTimeout(esperaTrailer);
+  fundo.classList.remove('tocando');
+  fundo.replaceChildren();
+}
+
+function trocarFundo() {
+  limparFundo();
+  fundo.style.setProperty('--poster', `url("${fotos[atual].querySelector('img').src}")`);
+  const { trailer } = fotos[atual].dataset;
+  if (!trailer || !trailerNoFundo || cinema.open || abertura.classList.contains('longe')) return;
+
+  // Espera um pouco, para não carregar vários vídeos se a pessoa passar rápido pelas fotos
+  esperaTrailer = setTimeout(() => {
+    const quadro = criarVideo({
+      autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, iv_load_policy: 3, disablekb: 1,
+      start: 12, // pula as vinhetas do começo
+      loop: 1, playlist: trailer, enablejsapi: 1, origin: location.origin,
+    });
+    quadro.tabIndex = -1;
+    // Pede ao YouTube para avisar o que acontece com o vídeo
+    quadro.addEventListener('load', () => quadro.contentWindow.postMessage('{"event":"listening","id":1}', '*'));
+    fundo.append(quadro);
+  }, 700);
+}
+
+// O vídeo só aparece quando começa a tocar de verdade (estado 1)
+window.addEventListener('message', (evento) => {
+  const quadro = fundo.querySelector('iframe');
+  if (!quadro || evento.source !== quadro.contentWindow || typeof evento.data !== 'string') return;
+  if (JSON.parse(evento.data).info?.playerState !== 1) return;
+  setTimeout(() => { if (quadro.isConnected) fundo.classList.add('tocando'); }, 400);
+});
+
+// Traz um filme para a frente do leque e mostra os dados dele
+function mostrarFilme(novo) {
+  const total = fotos.length;
+  const metade = Math.floor(total / 2);
+  atual = novo % total;
+
+  fotos.forEach((foto, i) => {
+    const lugar = ((i - atual + total + metade) % total) - metade;
+    foto.style.setProperty('--p', lugar);
+    foto.style.setProperty('--d', Math.abs(lugar));
+    foto.classList.toggle('frente', lugar === 0);
+  });
+
+  const filme = fotos[atual].dataset;
+  destaque.querySelector('.lugar').textContent = `${atual + 1}º lugar entre os filmes`;
+  destaque.querySelector('h2').textContent = filme.titulo;
+  destaque.querySelector('.info').textContent = filme.info;
+  destaque.querySelector('.numero').textContent = filme.nota;
+  destaque.querySelector('.votos').textContent = filme.votos;
+  destaque.querySelector('.ver-imdb').href = filme.url;
+  destaque.querySelector('.ver-trailer').hidden = !filme.trailer;
+  trocarFundo();
+}
+
+function trocarFilme(novo) {
+  mostrarFilme(novo);
+  if (menosMovimento.matches) return;
+  destaque.querySelectorAll('.destaque-texto > *, .destaque-nota > *').forEach((parte, i) => {
+    parte.animate(
+      [{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }],
+      { duration: 600, delay: i * 50, easing: 'ease-out', fill: 'backwards' }
+    );
+  });
+}
+
+fotos.forEach((foto, i) => foto.addEventListener('click', () => { if (i !== atual) trocarFilme(i); }));
+
+// A barrinha da foto da frente (no CSS) marca o tempo de cada filme
+destaque.addEventListener('animationend', (evento) => {
+  if (evento.animationName === 'encher') trocarFilme(atual + 1);
+});
+
+destaque.querySelector('.ver-trailer').addEventListener('click', () => {
+  if (!naInternet) {
+    window.open(`https://www.youtube.com/watch?v=${fotos[atual].dataset.trailer}`, '_blank', 'noopener');
+    return;
+  }
+  const fechar = document.createElement('button');
+  fechar.className = 'fechar';
+  fechar.type = 'button';
+  fechar.textContent = 'Fechar ✕';
+  cinema.replaceChildren(fechar, criarVideo({ autoplay: 1, rel: 0 }));
+  limparFundo(); // um trailer de cada vez
+  cinema.showModal();
+});
+
+cinema.addEventListener('click', () => cinema.close()); // no botão ou fora do vídeo
+cinema.addEventListener('close', () => {
+  cinema.replaceChildren();
+  trocarFundo();
+});
+
+mostrarFilme(0);
+
+// Com o topo fora da tela, o trailer para e não gasta internet
+new IntersectionObserver(([item]) => {
+  const mudou = abertura.classList.toggle('longe', !item.isIntersecting) || fundo.childElementCount === 0;
+  if (mudou) trocarFundo();
+}).observe(abertura);
+
+/* ===== Listas de filmes e séries ===== */
 // Paginação das listas de filmes e séries
 document.querySelectorAll('.catalogo').forEach((catalogo) => {
   const lista = catalogo.querySelector('.cartoes');
@@ -56,7 +238,7 @@ document.querySelectorAll('.catalogo').forEach((catalogo) => {
     if (direcao < 0) novos.reverse(); // voltando, a sequência começa pela direita
 
     novos.forEach((cartao, i) => {
-      // Anima o pôster e o texto, não o cartão: mover o cartão atrapalharia a rolagem
+      // Anima a foto, não o cartão: mover o cartão atrapalharia a rolagem
       [...cartao.children].forEach((parte) => {
         parte.animate(
           [
@@ -73,7 +255,7 @@ document.querySelectorAll('.catalogo').forEach((catalogo) => {
   function animarSeta(seta) {
     if (menosMovimento.matches) return;
     seta.animate(
-      [{ boxShadow: '0 0 0 0 #ffc145cc' }, { boxShadow: '0 0 0 18px #ffc14500' }],
+      [{ boxShadow: '0 0 0 0 #ffc145cc' }, { boxShadow: '0 0 0 14px #ffc14500' }],
       { duration: 500, easing: 'ease-out' }
     );
   }
@@ -110,17 +292,22 @@ document.querySelectorAll('.catalogo').forEach((catalogo) => {
   atualizar();
 });
 
-// O pôster inclina acompanhando a posição do mouse
-document.querySelectorAll('.cartao').forEach((cartao) => {
-  const poster = cartao.querySelector('.poster');
+// As fotos inclinam acompanhando a posição do mouse
+document.querySelectorAll('.cartao').forEach((area) => {
+  const foto = area.querySelector('.foto');
   const inclinacao = 10; // em graus
 
-  cartao.addEventListener('pointermove', (evento) => {
+  area.addEventListener('pointermove', (evento) => {
     if (evento.pointerType !== 'mouse') return;
-    const area = cartao.getBoundingClientRect();
-    const x = (evento.clientX - area.left) / area.width - 0.5; // -0.5 (esquerda) a 0.5 (direita)
-    const y = (evento.clientY - area.top) / area.height - 0.5;
-    poster.style.setProperty('--girar-x', `${-y * inclinacao}deg`);
-    poster.style.setProperty('--girar-y', `${x * inclinacao}deg`);
+    const caixa = area.getBoundingClientRect();
+    const x = (evento.clientX - caixa.left) / caixa.width - 0.5; // -0.5 (esquerda) a 0.5 (direita)
+    const y = (evento.clientY - caixa.top) / caixa.height - 0.5;
+    foto.style.setProperty('--girar-x', `${-y * inclinacao}deg`);
+    foto.style.setProperty('--girar-y', `${x * inclinacao}deg`);
+  });
+
+  area.addEventListener('pointerleave', () => {
+    foto.style.removeProperty('--girar-x');
+    foto.style.removeProperty('--girar-y');
   });
 });

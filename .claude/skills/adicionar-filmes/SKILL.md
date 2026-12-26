@@ -13,7 +13,8 @@ Descubra se é filme ou série e procure o título no IMDb (busca na web ou o li
 
 - **Não invente dados.** O site mostra nota e votos como sendo do IMDb. O que não for encontrado fica `null`, e a página mostra "Sem nota". Avise a pessoa do que faltou.
 - **Pôster:** use a URL da imagem no IMDb (`https://m.media-amazon.com/images/M/...`) ou uma imagem que a pessoa tenha no computador. Sem nenhum dos dois, peça a imagem.
-- **Posição:** se a pessoa não disser, deixe sem `posicao`, e o título entra no fim da lista. Com `posicao`, os seguintes descem uma casa. O filme na posição 1 vira o destaque do topo da página.
+- **Posição:** se a pessoa não disser, deixe sem `posicao`, e o título entra no fim da lista. Com `posicao`, os seguintes descem uma casa. Os 5 primeiros filmes aparecem no leque do topo da página, e o 1º começa na frente.
+- **Trailer (só filmes, importante nas posições 1 a 5):** procure o trailer no YouTube, de preferência dublado ou legendado e de um canal oficial (estúdio, distribuidora, Netflix Brasil). Confira o canal em `https://www.youtube.com/oembed?format=json&url=LINK`; se der erro, o vídeo não pode ser exibido no site, então escolha outro. Sem trailer, o fundo mostra o pôster desfocado e o botão "Ver trailer" some.
 
 ## 2. Escrever os dados do título
 
@@ -33,7 +34,8 @@ Filme:
   "classificacao_indicativa": "10",
   "nota": 8.7,
   "votos": "2,4 mi",
-  "poster_url": "https://m.media-amazon.com/images/M/....jpg"
+  "poster_url": "https://m.media-amazon.com/images/M/....jpg",
+  "trailer": "https://www.youtube.com/watch?v=..."
 }
 ```
 
@@ -45,7 +47,7 @@ Série: use `"tipo_lista": "series"` e troque `ano`, `lancamento` e `duracao` po
 Outros detalhes:
 
 - Imagem do computador: use `"imagem_local": "C:/caminho/poster.jpg"` no lugar de `poster_url` (JPG, PNG ou WebP, de preferência na proporção 2:3).
-- Banner (opcional): imagem larga que aparece no fundo do destaque quando o filme está em 1º lugar. Salve uma versão de 1920px de largura em `imagens/banners/` e use `"banner": "imagens/banners/nome.webp"`. Com banner, o pôster não aparece no destaque; sem banner, o fundo fica azul com o pôster ao lado.
+- Banner (opcional): imagem larga que se abre ao rolar a página, logo abaixo do topo, quando o filme está em 1º lugar. Salve uma versão de 1920px de largura em `imagens/banners/` e use `"banner": "imagens/banners/nome.webp"`. Sem banner, essa imagem não existe; o leque não muda.
 - Filme ainda não lançado: `ano` fica `null` e `lancamento` recebe um texto como `"Previsão para 17 de dez. de 2027"`.
 - `nota` é número com ponto. `votos` é texto como no IMDb em português: `"235 mil"`, `"1,1 mi"`.
 

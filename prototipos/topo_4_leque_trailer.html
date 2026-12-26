@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ideia 4: Leque com trailer - topo do CinePipoca</title>
+  <link rel="stylesheet" href="topo_estilo.css">
+  <style>
+    .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+    .destaque .botoes .botao { margin-top: 20px; }
+    .trailer { border-color: var(--manteiga); background-color: var(--manteiga); font-family: inherit; font-weight: inherit; line-height: inherit; cursor: pointer; }
+    .trailer:hover { background-color: var(--creme); }
+    .trailer[hidden] { display: none; }
+    dialog { width: min(1100px, 92vw, calc((100svh - 140px) * 1.777)); margin: auto; border: 7px solid #fff; background: #000; }
+    dialog[open] { overflow: visible; }
+    .fechar { position: absolute; right: -7px; bottom: calc(100% + 17px); padding: 8px 16px; border: 0; background: var(--creme); color: var(--tinta); font: 500 16px var(--texto); cursor: pointer; }
+    dialog::backdrop { background: #120304e6; }
+    dialog iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    .ideias { display: flex; justify-content: center; gap: 28px; padding: 28px 24px; font-size: 17px; }
+    .ideias [aria-current] { color: var(--vermelho); }
+
+    .destaque { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0; }
+    .destaque-texto, .destaque-nota { z-index: 6; }
+    .destaque-texto { max-width: 290px; min-height: 230px; display: flex; flex-direction: column; justify-content: end; }
+    .abertura { overflow-x: clip; }
+    .leque { --l: clamp(170px, 25svh, 300px); position: relative; width: calc(var(--l) * 2.5); height: calc(var(--l) * 1.5 + 66px); }
+    .foto-leque { position: absolute; left: calc(50% - var(--l) / 2); top: 0; width: var(--l); padding: 7px 7px 0; border: 0; background: #fff; color: var(--tinta); cursor: pointer;
+      z-index: calc(5 - var(--d)); transform-origin: 50% 120%;
+      transform: translateX(calc(var(--p) * 36%)) rotate(calc(var(--p) * 9deg - 1deg)) scale(calc(1 - var(--d) * 0.09));
+      box-shadow: 0 18px 40px #1f040699; transition: transform 0.9s var(--suave), filter 0.6s; filter: brightness(calc(1 - var(--d) * 0.2)); }
+    .foto-leque:hover { filter: none; }
+    .lugar-foto { display: block; padding: 8px 0; font: 500 28px/1.2 var(--serifa); }
+    .animado .leque { animation: cair 1.2s 0.4s var(--suave) backwards; }
+    @media (max-width: 1100px) {
+      .destaque { grid-template-columns: 1fr auto; gap: 28px 20px; }
+      .leque { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+    }
+    @media (max-width: 500px) { .leque { --l: 40vw; width: 100%; } }
+
+    .abertura { isolation: isolate; overflow: hidden; background: var(--vinho-escuro); }
+    .fundo { position: absolute; inset: 0; z-index: -2; overflow: hidden; container-type: size; }
+    .fundo::before { content: ""; position: absolute; inset: -60px; background: var(--poster) center / cover; filter: blur(32px) saturate(1.2); transition: background-image 0.8s; }
+    /* O vídeo cobre o topo inteiro; é maior e fica mais para baixo, para esconder as tarjas pretas e as legendas */
+    .fundo iframe { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); border: 0; translate: -50% -39%; scale: 1.5; pointer-events: none; opacity: 0; transition: opacity 1.2s; }
+    .fundo.tocando iframe { opacity: 1; }
+    /* Véu vinho: mantém a cor do site e deixa os textos legíveis */
+    .abertura::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
+      linear-gradient(90deg, #3d090c99, #3d090c00 38%, #3d090c00 68%, #3d090c99),
+      linear-gradient(#3d090c80, #5a0d111a 45%, #3d090c59); }
+    .abertura :is(nav, .letreiro, .destaque-texto > :not(.botoes), .destaque-nota) { text-shadow: 0 1px 3px #1f0406b3, 0 0 22px #1f0406cc; }
+    .foto-leque.frente::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--vermelho); transform-origin: left; }
+    .animado .foto-leque.frente::after { animation: encher 20s linear both; }
+    .destaque:has(.leque:hover, .botoes:hover, :focus-visible) .frente::after, body:has(dialog[open]) .frente::after { animation-play-state: paused; }
+    @keyframes encher { from { transform: scaleX(0); } }
+  </style>
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('animado');</script>
+</head>
+<body>
+  <div class="abertura">
+    <header>
+      <nav aria-label="Principal">
+        <a href="../index.html#filmes">Filmes</a>
+        <a href="../index.html#series">Séries</a>
+      </nav>
+      <a href="../index.html" class="marca" aria-label="CinePipoca, página inicial">
+        <svg viewBox="0 0 48 52" width="44" height="48" aria-hidden="true">
+          <path fill="currentColor" d="M8 20a6 6 0 0 1 1-11 8 8 0 0 1 13-4 8 8 0 0 1 13 2 7 7 0 0 1 5 13Z"/>
+          <path fill="currentColor" d="M6 23h8l3 27h-6Zm12 0h12l-2 27h-8Zm16 0h8l-5 27h-6Z"/>
+        </svg>
+      </a>
+      <a href="../index.html#series" class="botao">Ver as séries</a>
+    </header>
+    <div class="fundo" aria-hidden="true"></div>
+    <h1 class="letreiro pronto">CinePipoca</h1>
+    <section class="destaque">
+      <div class="destaque-texto"><p class="lugar">1º lugar entre os filmes</p>
+        <h2>Vingadores: Doutor Destino</h2>
+        <p class="info">2026 · 2h 30m · 14</p>
+        <div class="botoes"><button class="botao trailer" type="button">▶ Ver trailer</button><a class="botao imdb" href="https://www.imdb.com/pt/title/tt21357150/">Ver no IMDb</a></div></div>
+      <div class="leque"><button class="foto-leque" type="button" aria-label="Mostrar Vingadores: Doutor Destino"><img class="poster" src="../imagens/filmes/01_vingadores_doutor_destino.jpg" alt=""><span class="lugar-foto">1º</span></button><button class="foto-leque" type="button" aria-label="Mostrar Duna: Parte Três"><img class="poster" src="../imagens/filmes/02_duna_parte_tres.jpg" alt=""><span class="lugar-foto">2º</span></button><button class="foto-leque" type="button" aria-label="Mostrar Ray Gunn"><img class="poster" src="../imagens/filmes/03_ray_gunn.jpg" alt=""><span class="lugar-foto">3º</span></button><button class="foto-leque" type="button" aria-label="Mostrar Duna"><img class="poster" src="../imagens/filmes/04_duna.jpg" alt=""><span class="lugar-foto">4º</span></button><button class="foto-leque" type="button" aria-label="Mostrar Em Nome de Outro"><img class="poster" src="../imagens/filmes/05_em_nome_de_outro.jpg" alt=""><span class="lugar-foto">5º</span></button></div>
+      <div class="destaque-nota"><p class="numero">6,6</p><p class="votos">Nota no IMDb, com 235 mil votos</p></div>
+    </section>
+  </div>
+  <div class="faixa" aria-hidden="true"><div class="trilho"><span>Duna: Parte Três</span><span>Ray Gunn</span><span>Duna</span><span>Em Nome de Outro</span><span>Vingadores: Guerras Secretas</span><span>Duna: Parte Dois</span><span>Dia Ruim</span><span>Tudo Pode Ser Visto</span><span>Missão Resgate de Natal</span><span>Dexter: Ressurreição</span><span>O Assassinato de JonBenét Ramsey</span><span>Black Clover</span><span>Frisco King</span><span>Noturno</span><span>Only Murders in the Building</span><span>Origem</span><span>Orgulho e Preconceito</span><span>Tulsa King</span><span>Harry Potter</span><span>Duna: Parte Três</span><span>Ray Gunn</span><span>Duna</span><span>Em Nome de Outro</span><span>Vingadores: Guerras Secretas</span><span>Duna: Parte Dois</span><span>Dia Ruim</span><span>Tudo Pode Ser Visto</span><span>Missão Resgate de Natal</span><span>Dexter: Ressurreição</span><span>O Assassinato de JonBenét Ramsey</span><span>Black Clover</span><span>Frisco King</span><span>Noturno</span><span>Only Murders in the Building</span><span>Origem</span><span>Orgulho e Preconceito</span><span>Tulsa King</span><span>Harry Potter</span></div></div>
+  <nav class="ideias" aria-label="Ideias"><a href="topo_1_leque.html">1. Leque</a><a href="topo_2_telao.html">2. Telão</a><a href="topo_3_parede.html">3. Parede</a><a href="topo_4_leque_trailer.html" aria-current=page>4. Leque com trailer</a></nav>
+  <dialog aria-label="Trailer"></dialog>
+  <script>
+    // Aberta direto do computador (file://), a página não pode exibir o YouTube: o trailer abre em outra aba
+    let TRAILER = 'jG9NPasgzRM';
+    const naInternet = location.protocol.startsWith('http');
+    const video = (opcoes) => `<iframe src="https://www.youtube-nocookie.com/embed/${TRAILER}?${opcoes}" title="Trailer" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    const janela = document.querySelector('dialog');
+    document.querySelectorAll('.trailer').forEach((botao) => botao.addEventListener('click', () => {
+      if (!naInternet) return window.open(`https://www.youtube.com/watch?v=${TRAILER}`, '_blank', 'noopener');
+      janela.innerHTML = '<button class="fechar" type="button">Fechar ✕</button>' + video('autoplay=1');
+      janela.showModal();
+    }));
+    janela.addEventListener('close', () => { janela.innerHTML = ''; });
+    janela.addEventListener('click', () => janela.close());
+
+    const filmes = [{"titulo": "Vingadores: Doutor Destino", "info": "2026 · 2h 30m · 14", "nota": "6,6", "votos": "235 mil", "url": "https://www.imdb.com/pt/title/tt21357150/", "trailer": "jG9NPasgzRM"}, {"titulo": "Duna: Parte Três", "info": "2026 · 2h 30m · 14", "nota": "7,8", "votos": "105 mil", "url": "https://www.imdb.com/pt/title/tt31378509/", "trailer": "iwNb50uScFM"}, {"titulo": "Ray Gunn", "info": "2026 · 1h 59m · 14", "nota": "7,4", "votos": "23 mil", "url": "https://www.imdb.com/pt/title/tt18270542/", "trailer": "VL-xjzQFWsY"}, {"titulo": "Duna", "info": "2021 · 2h 35m · 14", "nota": "8,0", "votos": "1,1 mi", "url": "https://www.imdb.com/pt/title/tt1160419/", "trailer": "iPPZixap5qs"}, {"titulo": "Em Nome de Outro", "info": "2026 · 2h 6m · TV‑MA", "nota": "7,5", "votos": "24 mil", "url": "https://www.imdb.com/pt/title/tt38973703/", "trailer": "GyGqb0Scsck"}];
+    const fotos = [...document.querySelectorAll('.foto-leque')];
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const q = (s) => document.querySelector(s);
+    let atual = 0;
+
+    function mostrar(n) {
+      atual = (n + filmes.length) % filmes.length;
+      const f = filmes[atual];
+      fotos.forEach((foto, i) => {
+        const p = ((i - atual + 7) % 5) - 2; // de -2 (esquerda) a 2 (direita)
+        foto.style.setProperty('--p', p);
+        foto.style.setProperty('--d', Math.abs(p));
+        foto.classList.toggle('frente', p === 0);
+      });
+      q('.lugar').textContent = `${atual + 1}º lugar entre os filmes`;
+      q('.destaque h2').textContent = f.titulo;
+      q('.info').textContent = f.info;
+      q('.numero').textContent = f.nota;
+      q('.votos').textContent = `Nota no IMDb, com ${f.votos} votos`;
+      q('.imdb').href = f.url;
+      q('.trailer').hidden = !f.trailer;
+      TRAILER = f.trailer;
+      trocarFundo();
+      if (!parado) document.querySelectorAll('.destaque-texto > *, .destaque-nota > *').forEach((e, i) =>
+        e.animate([{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }], { duration: 600, delay: i * 50, easing: 'ease-out', fill: 'backwards' }));
+    }
+
+    fotos.forEach((foto, i) => foto.addEventListener('click', () => mostrar(i)));
+
+    /* ===== Trailer no fundo ===== */
+    const fundo = q('.fundo');
+    const economia = navigator.connection && navigator.connection.saveData;
+    let espera;
+
+    function trocarFundo() {
+      // O pôster desfocado aparece na hora e segura o fundo enquanto o vídeo carrega
+      fundo.style.setProperty('--poster', `url("${fotos[atual].querySelector('img').src}")`);
+      fundo.classList.remove('tocando');
+      clearTimeout(espera);
+      if (!naInternet || parado || economia) return;
+      // Espera um pouco, para não carregar vários vídeos se a pessoa passar rápido pelas fotos
+      espera = setTimeout(() => {
+        fundo.innerHTML = video(`autoplay=1&mute=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&start=12&loop=1&playlist=${TRAILER}&enablejsapi=1&origin=${location.origin}`);
+        const quadro = fundo.firstChild;
+        quadro.tabIndex = -1;
+        quadro.addEventListener('load', () => quadro.contentWindow.postMessage('{"event":"listening","id":1}', '*'));
+      }, 700);
+    }
+
+    // O YouTube avisa quando o vídeo começa de verdade; só então ele aparece
+    addEventListener('message', (evento) => {
+      const quadro = fundo.querySelector('iframe');
+      if (!quadro || evento.source !== quadro.contentWindow || typeof evento.data !== 'string') return;
+      const { info } = JSON.parse(evento.data);
+      if (info && info.playerState === 1) setTimeout(() => { if (quadro.isConnected) fundo.classList.add('tocando'); }, 400);
+    });
+
+    // Com o trailer aberto em tamanho grande, o do fundo para
+    document.querySelector('.trailer').addEventListener('click', () => { if (naInternet) { clearTimeout(espera); fundo.innerHTML = ''; fundo.classList.remove('tocando'); } });
+    janela.addEventListener('close', trocarFundo);
+
+    // A barrinha da foto da frente marca o tempo: quando ela enche, vem o próximo filme
+    q('.leque').addEventListener('animationend', (evento) => { if (evento.animationName === 'encher') mostrar(atual + 1); });
+    mostrar(0);
+  </script>
+</body>
+</html>

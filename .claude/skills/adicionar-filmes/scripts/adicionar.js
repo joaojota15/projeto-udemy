@@ -19,24 +19,52 @@ const info = (x) =>
     .filter(Boolean).map(esc).join(' · ');
 
 const cartao = (x) => `        <a class="cartao" href="${esc(x.url)}">
-          <img class="poster" src="${x.arquivo_imagem}" alt="Pôster de ${esc(x.titulo)}">
-          <div>
+          <div class="foto">
+            <img class="poster" src="${x.arquivo_imagem}" alt="Pôster de ${esc(x.titulo)}" loading="lazy">
             <h3>${x.posicao}. ${esc(x.titulo)}</h3>
             <p>${info(x)}</p>
             <p class="nota">${nota(x)}</p>
           </div>
         </a>`;
 
-// Com banner, o destaque mostra só o banner; sem ele, mostra o pôster ao lado do texto
-const destaque = (x) => `<section class="destaque">
-${x.banner ? `      <img class="banner" src="${esc(x.banner)}" alt="">\n` : ''}      <div>
-        <p>1º lugar entre os filmes</p>
-        <h1>${esc(x.titulo)}</h1>
-        <p>${info(x)}</p>
-        <p>${nota(x)}${x.votos ? ` · ${esc(x.votos)} votos` : ''}</p>
-        <a href="${esc(x.url)}" class="botao">Ver no IMDb</a>
+// Os 5 primeiros filmes, em leque no topo da página. O script.js lê os data-* para trocar o filme em destaque
+const valor = (x) => (x.nota === null ? 'Sem nota' : nota(x).slice(2));
+const votos = (x) => (x.votos ? `Nota no IMDb, com ${esc(x.votos)} votos` : 'Nota no IMDb');
+const fotoLeque = (x) => `        <button class="foto-leque" type="button" aria-label="Mostrar ${esc(x.titulo)}"
+          data-titulo="${esc(x.titulo)}" data-info="${info(x)}" data-nota="${valor(x)}" data-votos="${votos(x)}"
+          data-url="${esc(x.url)}" data-trailer="${esc(x.trailer || '')}">
+          <img class="poster" src="${x.arquivo_imagem}" alt="">
+          <span>${x.posicao}º</span>
+        </button>`;
+
+const destaque = (filmes) => {
+  const x = filmes[0];
+  return `<section class="destaque">
+      <div class="destaque-texto">
+        <p class="lugar">1º lugar entre os filmes</p>
+        <h2>${esc(x.titulo)}</h2>
+        <p class="info">${info(x)}</p>
+        <div class="botoes">
+          <button class="botao ver-trailer" type="button" hidden>▶ Ver trailer</button>
+          <a href="${esc(x.url)}" class="botao ver-imdb">Ver no IMDb</a>
+        </div>
       </div>
-${x.banner ? '' : `      <img class="poster" src="${x.arquivo_imagem}" alt="Pôster de ${esc(x.titulo)}">\n`}    </section>`;
+      <div class="leque">
+${filmes.slice(0, 5).map(fotoLeque).join('\n')}
+      </div>
+      <div class="destaque-nota">
+        <p class="numero">${valor(x)}</p>
+        <p class="votos">${votos(x)}</p>
+      </div>
+    </section>`;
+};
+
+// Imagem larga que se abre ao rolar; só existe se o 1º filme tiver banner
+const cena = (x) => `<!-- cena -->${x.banner ? `
+      <div class="cena">
+        <img src="${esc(x.banner)}" alt="Cena de ${esc(x.titulo)}" loading="lazy">
+      </div>` : ''}
+      <!-- /cena -->`;
 
 // Troca o que está entre dois trechos; "desde" diz a partir de onde procurar
 function trocar(texto, desde, inicio, fim, novo, arquivo) {
@@ -48,8 +76,9 @@ function trocar(texto, desde, inicio, fim, novo, arquivo) {
 }
 
 function montarHtml(html, dados) {
-  html = trocar(html, '<section class="destaque">', '<section class="destaque">', '</section>', destaque(dados.filmes[0]), 'index.html');
-  // O 1º filme já aparece no destaque
+  html = trocar(html, '<section class="destaque">', '<section class="destaque">', '</section>', destaque(dados.filmes), 'index.html');
+  html = trocar(html, '<!-- cena -->', '<!-- cena -->', '<!-- /cena -->', cena(dados.filmes[0]), 'index.html');
+  // O 1º filme já aparece na frente do leque
   for (const [id, itens] of [['filmes', dados.filmes.slice(1)], ['series', dados.series]]) {
     const abre = '<div class="cartoes">\n';
     const fecha = '\n      </div>';
@@ -107,6 +136,10 @@ function preparar(x, dados) {
 
   if (x.banner && !(/^imagens\/banners\/[\w.-]+$/.test(x.banner) && fs.existsSync(x.banner))) erro('"banner" precisa ser uma imagem que já esteja em imagens/banners/.');
 
+  // Aceita o link do YouTube ou só o código do vídeo
+  const trailer = x.trailer ? String(x.trailer).match(/^(?:https:\/\/(?:www\.youtube\.com\/watch\?v=|youtu\.be\/))?([\w-]{11})(?:[?&].*)?$/)?.[1] : null;
+  if (x.trailer && !trailer) erro('"trailer" precisa ser um link de vídeo do YouTube.');
+
   const slug = x.titulo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || x.imdb_id;
   const arquivo = `imagens/${lista}/${String(posicao).padStart(2, '0')}_${slug}${extensao}`;
   if (fs.existsSync(arquivo) || LISTAS.some((l) => dados[l].some((y) => y.arquivo_imagem === arquivo))) erro(`a imagem ${arquivo} já existe.`);
@@ -119,6 +152,7 @@ function preparar(x, dados) {
     classificacao_indicativa: x.classificacao_indicativa ?? null, nota: n, votos: x.votos ?? null,
     url: `https://www.imdb.com/pt/title/${x.imdb_id}/`, poster_url: posterUrl, arquivo_imagem: arquivo,
     ...(x.banner && { banner: x.banner }),
+    ...(trailer && { trailer }),
   };
   dados[lista].splice(posicao - 1, 0, item);
   dados[lista].forEach((y, i) => { y.posicao = i + 1; });
