@@ -196,7 +196,7 @@ function soltar(evento) {
   const { distancia } = toque;
   toque = null;
   leque.classList.remove('arrastando');
-  if (evento.type === 'pointerup' && Math.abs(distancia) > 40) trocarFilme(atual + (distancia < 0 ? 1 : -1));
+  if (evento.type === 'pointerup' && Math.abs(distancia) > 20) trocarFilme(atual + (distancia < 0 ? 1 : -1));
   else posicionarFotos(); // movimento curto ou a página rolou: volta ao lugar
 }
 window.addEventListener('pointerup', soltar);

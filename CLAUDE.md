@@ -22,6 +22,7 @@ The script needs bash (Git Bash on Windows) and curl. It skips files that alread
 - `prototipos/` holds the three design prototypes (1, Vitrine, was chosen) and `0_original/`, the page before the redesign, plus the `topo_*` hero experiments (4, Leque com trailer, was chosen), which use their own `topo_estilo.css`. None of it is used by the site.
 - **Poster URLs and paths are duplicated** in `dados_imdb.json` (`poster_url`, `arquivo_imagem`) and in the `IMAGENS` array of `baixar_imagens.sh` (`path|url`). The script does not read the JSON, so change both together.
 - If the JSON is ever loaded with `fetch`, the page will need a local HTTP server, since browsers block `fetch` over `file://`.
+- The site is published by GitHub Pages from `main` (https://joaojota15.github.io/projeto-udemy/). Pages caches files for 10 minutes, so when `style.css` or `script.js` changes, raise the `?v=` number on both links in `index.html`; otherwise phones keep the old files.
 
 ## Data quirks in `dados_imdb.json`
 
