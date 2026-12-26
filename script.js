@@ -66,7 +66,8 @@ const fotos = [...document.querySelectorAll('.foto-leque')];
 // o fundo fica com o pôster, e o botão abre o trailer em outra aba
 const naInternet = location.protocol.startsWith('http');
 const trailerNoFundo = naInternet && !menosMovimento.matches && !navigator.connection?.saveData;
-let atual = 0;
+let atual = 0; // o filme da frente
+let filmeNoFundo = 0;
 let esperaTrailer;
 let avisoTrailer;
 let limiteEspera;
@@ -91,6 +92,7 @@ function limparFundo() {
 
 function trocarFundo() {
   limparFundo();
+  filmeNoFundo = atual;
   fundo.style.setProperty('--poster', `url("${fotos[atual].querySelector('img').src}")`);
   const { trailer } = fotos[atual].dataset;
   if (!trailer || !trailerNoFundo || cinema.open || abertura.classList.contains('longe')) return;
@@ -128,23 +130,8 @@ window.addEventListener('message', (evento) => {
   }, 400);
 });
 
-// Põe cada foto no seu lugar do leque; o desvio (de -1 a 1) é usado enquanto o dedo arrasta
-function posicionarFotos(desvio = 0) {
-  const total = fotos.length;
-  const metade = Math.floor(total / 2);
-  fotos.forEach((foto, i) => {
-    const lugar = ((i - atual + total + metade) % total) - metade;
-    foto.style.setProperty('--p', lugar + desvio);
-    foto.style.setProperty('--d', Math.abs(lugar + desvio));
-    foto.classList.toggle('frente', lugar === 0);
-  });
-}
-
-// Traz um filme para a frente do leque e mostra os dados dele
-function mostrarFilme(novo) {
-  atual = (novo + fotos.length) % fotos.length;
-  posicionarFotos();
-
+// Escreve os dados do filme que está na frente
+function mostrarDados(animar) {
   const filme = fotos[atual].dataset;
   destaque.querySelector('.lugar').textContent = `${atual + 1}º lugar entre os filmes`;
   destaque.querySelector('h2').textContent = filme.titulo;
@@ -153,12 +140,7 @@ function mostrarFilme(novo) {
   destaque.querySelector('.votos').textContent = filme.votos;
   destaque.querySelector('.ver-imdb').href = filme.url;
   destaque.querySelector('.ver-trailer').hidden = !filme.trailer;
-  trocarFundo();
-}
-
-function trocarFilme(novo) {
-  mostrarFilme(novo);
-  if (menosMovimento.matches) return;
+  if (!animar) return;
   destaque.querySelectorAll('.destaque-texto > *, .destaque-nota > *').forEach((parte, i) => {
     parte.animate(
       [{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }],
@@ -167,37 +149,120 @@ function trocarFilme(novo) {
   });
 }
 
-fotos.forEach((foto, i) => foto.addEventListener('click', () => { if (i !== atual) trocarFilme(i); }));
-
-// Deslizar com o dedo: para a esquerda vem o próximo filme, para a direita volta.
-// O movimento para cima e para baixo continua rolando a página (touch-action no CSS)
+/* O leque gira como uma roleta. "giro" é a posição dela: 0 é o 1º filme, 1 é o 2º, 1.5 é o meio do caminho
+   entre o 2º e o 3º. Passa de 5 e fica negativo à vontade, porque a roleta dá a volta */
 const leque = destaque.querySelector('.leque');
+let giro = 0;
+let quadroDoGiro = 0;
+
+const darAVolta = (n) => ((n % fotos.length) + fotos.length) % fotos.length;
+
+function girarPara(novoGiro, animarDados = false) {
+  giro = novoGiro;
+  const metade = fotos.length / 2;
+  const naFrente = darAVolta(Math.round(giro));
+
+  fotos.forEach((foto, i) => {
+    const lugar = darAVolta(i - giro + metade) - metade;
+    foto.style.setProperty('--p', lugar);
+    foto.style.setProperty('--d', Math.abs(lugar));
+    // Some na ponta do leque, onde a foto pula de um lado para o outro
+    foto.style.opacity = Math.min(1, (metade - Math.abs(lugar)) * 2);
+    foto.classList.toggle('frente', i === naFrente);
+  });
+
+  if (naFrente !== atual) {
+    atual = naFrente;
+    mostrarDados(animarDados);
+  }
+}
+
+function pararGiro() {
+  cancelAnimationFrame(quadroDoGiro);
+  quadroDoGiro = 0;
+}
+
+// Leva a roleta até um filme, perdendo velocidade aos poucos; "freio" maior demora mais para parar
+function deslizarAte(alvo, freio, animarDados) {
+  pararGiro();
+  const partida = giro;
+  let inicio;
+
+  function terminar() {
+    quadroDoGiro = 0;
+    girarPara(alvo, animarDados);
+    leque.classList.remove('girando');
+    if (atual !== filmeNoFundo) trocarFundo(); // o trailer só muda quando a roleta para
+  }
+
+  function quadro(agora) {
+    inicio ??= agora;
+    const falta = (alvo - partida) * Math.exp(-(agora - inicio) / freio);
+    if (Math.abs(falta) < 0.004) return terminar();
+    girarPara(alvo - falta, animarDados);
+    quadroDoGiro = requestAnimationFrame(quadro);
+  }
+
+  if (menosMovimento.matches) return terminar();
+  leque.classList.add('girando');
+  quadroDoGiro = requestAnimationFrame(quadro);
+}
+
+// Clique em uma foto: gira pelo caminho mais curto
+fotos.forEach((foto, i) => foto.addEventListener('click', () => {
+  const metade = fotos.length / 2;
+  const passos = Math.round(darAVolta(i - Math.round(giro) + metade) - metade);
+  if (passos) deslizarAte(Math.round(giro) + passos, 180, true);
+}));
+
+// Deslizar com o dedo: quanto mais forte, mais filmes passam.
+// O movimento para cima e para baixo continua rolando a página (touch-action no CSS)
 let toque = null;
 let deslizou = false;
 
 leque.addEventListener('pointerdown', (evento) => {
   deslizou = false;
   if (evento.pointerType === 'mouse' || !evento.isPrimary) return;
-  toque = { id: evento.pointerId, x: evento.clientX, distancia: 0 };
+  deslizou = quadroDoGiro !== 0; // tocar na roleta girando só a segura, não conta como clique
+  pararGiro();
+  toque = { id: evento.pointerId, x: evento.clientX, giro, pontos: [{ x: evento.clientX, t: evento.timeStamp }] };
 });
 
 window.addEventListener('pointermove', (evento) => {
   if (evento.pointerId !== toque?.id) return;
-  toque.distancia = evento.clientX - toque.x;
-  if (Math.abs(toque.distancia) > 8) deslizou = true;
+  const distancia = evento.clientX - toque.x;
+  if (Math.abs(distancia) > 8) deslizou = true;
   if (!deslizou) return;
-  leque.classList.add('arrastando');
-  const passo = fotos[0].offsetWidth * 0.8; // quanto o dedo anda para trocar uma foto inteira
-  posicionarFotos(Math.max(-1, Math.min(1, toque.distancia / passo)));
+  leque.classList.add('girando');
+  toque.pontos.push({ x: evento.clientX, t: evento.timeStamp });
+  girarPara(toque.giro - distancia / larguraDoPasso());
 });
+
+// Quanto o dedo anda para passar um filme
+function larguraDoPasso() {
+  return fotos[0].offsetWidth * 0.65;
+}
 
 function soltar(evento) {
   if (evento.pointerId !== toque?.id) return;
-  const { distancia } = toque;
+  const { x, giro: partida, pontos } = toque;
   toque = null;
-  leque.classList.remove('arrastando');
-  if (evento.type === 'pointerup' && Math.abs(distancia) > 20) trocarFilme(atual + (distancia < 0 ? 1 : -1));
-  else posicionarFotos(); // movimento curto ou a página rolou: volta ao lugar
+  if (!deslizou) return;
+
+  // Velocidade do dedo no último décimo de segundo, em filmes por milissegundo
+  const ultimo = pontos[pontos.length - 1];
+  const recentes = pontos.filter((ponto) => evento.timeStamp - ponto.t < 100);
+  const primeiro = recentes[0] ?? ultimo;
+  const tempo = Math.max(16, ultimo.t - primeiro.t);
+  const velocidade = evento.type === 'pointerup' ? (primeiro.x - ultimo.x) / tempo / larguraDoPasso() : 0;
+
+  const freio = 325;
+  const impulso = Math.max(-12, Math.min(12, velocidade * freio));
+  let alvo = Math.round(giro + impulso);
+  // Um deslize curto também passa um filme
+  const distancia = ultimo.x - x;
+  if (evento.type === 'pointerup' && Math.abs(distancia) > 20 && alvo === Math.round(partida)) alvo -= Math.sign(distancia);
+  deslizarAte(alvo, freio, false);
 }
 window.addEventListener('pointerup', soltar);
 window.addEventListener('pointercancel', soltar);
@@ -210,7 +275,7 @@ leque.addEventListener('click', (evento) => {
 
 // A barrinha da foto da frente (no CSS) marca o tempo de cada filme
 destaque.addEventListener('animationend', (evento) => {
-  if (evento.animationName === 'encher') trocarFilme(atual + 1);
+  if (evento.animationName === 'encher') deslizarAte(Math.round(giro) + 1, 180, true);
 });
 
 destaque.querySelector('.ver-trailer').addEventListener('click', () => {
@@ -233,7 +298,9 @@ cinema.addEventListener('close', () => {
   trocarFundo();
 });
 
-mostrarFilme(0);
+girarPara(0);
+mostrarDados(false);
+trocarFundo();
 
 // Com o topo fora da tela, o trailer para e não gasta internet
 new IntersectionObserver(([item]) => {
