@@ -1,0 +1,47 @@
+# Atualiza o ranking e publica o site toda segunda, às 8h de Brasília.
+# Precisa do segredo TMDB_CHAVE em Settings > Secrets and variables > Actions.
+name: Atualizar ranking
+
+on:
+  schedule:
+    - cron: '0 11 * * 1' # o horário é em UTC: 11h = 8h em Brasília
+  workflow_dispatch: # permite rodar na hora, pela aba Actions
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: atualizar-ranking
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Atualizar os arquivos do site
+        env:
+          TMDB_CHAVE: ${{ secrets.TMDB_CHAVE }}
+        run: node .claude/skills/adicionar-filmes/scripts/atualizar_ranking.js --aplicar
+
+      - name: Conferir
+        run: node .claude/skills/adicionar-filmes/scripts/adicionar.js --verificar
+
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html dados_imdb.json baixar_imagens.sh imagens
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza o ranking da semana"
+          git push
+          # O envio feito por um workflow não publica o GitHub Pages sozinho
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
