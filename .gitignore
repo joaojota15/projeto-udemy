@@ -1,2 +1,5 @@
 # Registros dos testes no navegador
 .playwright-mcp/
+
+# Chave do TMDB
+.env

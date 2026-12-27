@@ -138,7 +138,9 @@ function mostrarDados(animar) {
   destaque.querySelector('.info').textContent = filme.info;
   destaque.querySelector('.numero').textContent = filme.nota;
   destaque.querySelector('.votos').textContent = filme.votos;
-  destaque.querySelector('.ver-imdb').href = filme.url;
+  const link = destaque.querySelector('.ver-imdb');
+  link.href = filme.url;
+  link.textContent = `Ver no ${filme.url.includes('themoviedb.org') ? 'TMDB' : 'IMDb'}`;
   destaque.querySelector('.ver-trailer').hidden = !filme.trailer;
   if (!animar) return;
   destaque.querySelectorAll('.destaque-texto > *, .destaque-nota > *').forEach((parte, i) => {

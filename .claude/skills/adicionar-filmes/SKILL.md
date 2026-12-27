@@ -61,7 +61,7 @@ node .claude/skills/adicionar-filmes/scripts/adicionar.js caminho/do/arquivo.jso
 
 Ele confere os dados, baixa ou copia o pôster e só então grava os arquivos. Se algo estiver errado, para sem mudar nada e explica o motivo.
 
-Se avisar que `index.html` ou `baixar_imagens.sh` está diferente do `dados_imdb.json`, alguém editou um deles à mão, e continuar apagaria essa edição. Mostre a diferença à pessoa e acerte os arquivos com ela. Se ela mudou o visual dos cartões de propósito, atualize também a função `cartao` do script. Para conferir sem adicionar nada, rode com `--verificar`.
+Se avisar que `index.html` ou `baixar_imagens.sh` está diferente do `dados_imdb.json`, alguém editou um deles à mão, e continuar apagaria essa edição. Mostre a diferença à pessoa e acerte os arquivos com ela. Se ela mudou o visual dos cartões de propósito, atualize também a função `cartao` em `scripts/montagem.js`. Para conferir sem adicionar nada, rode com `--verificar`.
 
 ## 4. Conferir e avisar
 
