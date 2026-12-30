@@ -1,10 +1,10 @@
-# Atualiza o ranking e publica o site toda segunda, às 8h de Brasília.
+# Atualiza o ranking e publica o site todo dia, às 8h de Brasília.
 # Precisa do segredo TMDB_CHAVE em Settings > Secrets and variables > Actions.
 name: Atualizar ranking
 
 on:
   schedule:
-    - cron: '0 11 * * 1' # o horário é em UTC: 11h = 8h em Brasília
+    - cron: '0 11 * * *' # o horário é em UTC: 11h = 8h em Brasília
   workflow_dispatch: # permite rodar na hora, pela aba Actions
 
 permissions:
@@ -41,7 +41,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Atualiza o ranking da semana"
+          git commit -m "Atualiza o ranking do dia"
           git push
           # O envio feito por um workflow não publica o GitHub Pages sozinho
           gh api -X POST "repos/${{ github.repository }}/pages/builds"

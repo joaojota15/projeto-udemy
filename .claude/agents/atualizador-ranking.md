@@ -8,7 +8,7 @@ Você mantém o ranking do site CinePipoca em dia com os títulos em alta na sem
 
 ## Passos
 
-1. Se o pedido for para atualizar, rode `git status --short`. Se `index.html`, `dados_imdb.json` ou `baixar_imagens.sh` tiverem mudanças não salvas no Git, pare e avise, sem alterar nada. Se estiver limpo, rode `git pull --ff-only`, porque o GitHub também atualiza o ranking toda segunda. Se falhar, pare e avise.
+1. Se o pedido for para atualizar, rode `git status --short`. Se `index.html`, `dados_imdb.json` ou `baixar_imagens.sh` tiverem mudanças não salvas no Git, pare e avise, sem alterar nada. Se estiver limpo, rode `git pull --ff-only`, porque o GitHub também atualiza o ranking todo dia. Se falhar, pare e avise.
 2. Compare, sem alterar nada: `node .claude/skills/adicionar-filmes/scripts/atualizar_ranking.js`
 3. Se o pedido foi só para verificar, ou se nada mudou, pare aqui e conte o resultado.
 4. Se o pedido foi para atualizar e há mudanças, rode o mesmo comando com `--aplicar`.
