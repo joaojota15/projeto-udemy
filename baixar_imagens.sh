@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baixa os pôsteres dos 10 filmes e 10 séries mais populares do TMDB (30/12/2026).
+# Baixa os pôsteres dos 10 filmes e 10 séries mais populares do TMDB (31/12/2026).
 # Uso:  bash baixar_imagens.sh        (ou: chmod +x baixar_imagens.sh && ./baixar_imagens.sh)
 # Requer: curl
 # As imagens vão para imagens/filmes/ e imagens/series/ ao lado deste script.
@@ -21,22 +21,22 @@ IMAGENS=(
   "imagens/filmes/duna_parte_tres_1170608.jpg|https://image.tmdb.org/t/p/w780/46qTJvJLtJSZ1rk3QTSOrsGrGz7.jpg"
   "imagens/filmes/jogos_vorazes_amanhecer_na_colheita_1300968.jpg|https://image.tmdb.org/t/p/w780/azTuocvPieJKRjtK2Igr6KVlHSf.jpg"
   "imagens/filmes/digger_1248832.jpg|https://image.tmdb.org/t/p/w780/2qelG58fO3tOSPrDVzOW8hfxY3V.jpg"
-  "imagens/filmes/homem_aranha_um_novo_dia_969681.jpg|https://image.tmdb.org/t/p/w780/x0nvYzQpyJc5pdT9lMnkMuYAg0O.jpg"
   "imagens/filmes/a_odisseia_1368337.jpg|https://image.tmdb.org/t/p/w780/rKg1iPC0xrmyd9cZYvcil8d9I6W.jpg"
+  "imagens/filmes/homem_aranha_um_novo_dia_969681.jpg|https://image.tmdb.org/t/p/w780/x0nvYzQpyJc5pdT9lMnkMuYAg0O.jpg"
   "imagens/filmes/ebenezer_e_os_fantasmas_do_natal_1567605.jpg|https://image.tmdb.org/t/p/w780/7MBeM27NNcCYUszjTNYJUycPDhV.jpg"
   "imagens/filmes/as_novas_desventuras_de_cliff_booth_1457866.jpg|https://image.tmdb.org/t/p/w780/yVqtzYkxx8EDEZql4JfBUzCcejq.jpg"
-  "imagens/filmes/o_anjo_da_liberdade_1562642.jpg|https://image.tmdb.org/t/p/w780/wQHq1gOipeDJ6GJTB3dQWVJMICN.jpg"
   "imagens/filmes/lobis_homem_1421903.jpg|https://image.tmdb.org/t/p/w780/qAvCgWOCzBGnhHIEkaWBSxhEEEk.jpg"
+  "imagens/filmes/o_anjo_da_liberdade_1562642.jpg|https://image.tmdb.org/t/p/w780/wQHq1gOipeDJ6GJTB3dQWVJMICN.jpg"
   "imagens/series/harry_potter_224377.jpg|https://image.tmdb.org/t/p/w780/vJLjWhhhGNXtHZktXGB1QkzVTTE.jpg"
+  "imagens/series/o_dia_339650.jpg|https://image.tmdb.org/t/p/w780/hufdi1NnrWe64GZTx9CdKNuTjax.jpg"
   "imagens/series/dexter_ressurreicao_259909.jpg|https://image.tmdb.org/t/p/w780/wnQ99OpwyVUxRZbfeqhNE1aab6h.jpg"
-  "imagens/series/esref_tek_337372.jpg|https://image.tmdb.org/t/p/w780/g7HLi8pEZR43E7wEXrJiAk8QzHx.jpg"
+  "imagens/series/monogatari_46195.jpg|https://image.tmdb.org/t/p/w780/f7rhm0NuroxwC8OTVgmNJlsoc4W.jpg"
+  "imagens/series/signal_64840.jpg|https://image.tmdb.org/t/p/w780/xURGDl0GdHVdoKbxwh3HmZKPilR.jpg"
   "imagens/series/emily_em_paris_82596.jpg|https://image.tmdb.org/t/p/w780/m1IoMBaQaYQPCRIpsH60XXxx7Vl.jpg"
-  "imagens/series/origem_124364.jpg|https://image.tmdb.org/t/p/w780/eK9ZDIq7gPFRJ0GGaWvgrXLZgXX.jpg"
-  "imagens/series/frisco_king_296244.jpg|https://image.tmdb.org/t/p/w780/9wNdTWthGpTZZaOBKlO07pK77pU.jpg"
+  "imagens/series/o_espetaculo_vai_comecar_256726.jpg|https://image.tmdb.org/t/p/w780/s1GE1D1xccQMhPVfhlCP87CbuQa.jpg"
+  "imagens/series/esref_tek_337372.jpg|https://image.tmdb.org/t/p/w780/g7HLi8pEZR43E7wEXrJiAk8QzHx.jpg"
   "imagens/series/black_clover_73223.jpg|https://image.tmdb.org/t/p/w780/zObHoFAX6P7DirR2dybN3cVC1Ms.jpg"
-  "imagens/series/12_12_12_254630.jpg|https://image.tmdb.org/t/p/w780/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg"
-  "imagens/series/os_simpsons_456.jpg|https://image.tmdb.org/t/p/w780/1jGPgDDcmg3Xgs3WO8sfYfbnFoA.jpg"
-  "imagens/series/o_corpo_291507.jpg|https://image.tmdb.org/t/p/w780/iHG87S3P8409qOFtYA616BiNLPj.jpg"
+  "imagens/series/frisco_king_296244.jpg|https://image.tmdb.org/t/p/w780/9wNdTWthGpTZZaOBKlO07pK77pU.jpg"
 )
 
 ok=0; pulados=0; falhas=0
